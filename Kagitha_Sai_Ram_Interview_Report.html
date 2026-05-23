@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kagitha Naga Venkata Sai Ram — Interview Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923; --ink-soft: #3d4f5e; --ink-mute: #8a9baa;
+    --bg: #f4f1eb; --bg-card: #faf8f4;
+    --blue-deep: #1a3a52; --blue-mid: #2e6da4; --blue-light: #d6e9f7;
+    --green: #1a5c3a; --green-bg: #e6f4ed;
+    --amber: #7a4f10; --amber-bg: #fef3d8;
+    --red: #8b1c1c; --red-bg: #fde8e8;
+    --accent: #c8873f; --rule: #d8d0c4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:'Outfit',sans-serif; font-size:15px; line-height:1.65; }
+
+  .report-header { background:var(--blue-deep); padding:56px 64px 48px; position:relative; overflow:hidden; }
+  .report-header::before { content:''; position:absolute; top:-60px; right:-60px; width:320px; height:320px; border-radius:50%; border:2px solid rgba(255,255,255,0.07); }
+  .report-header::after  { content:''; position:absolute; bottom:-80px; left:40px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(255,255,255,0.05); }
+  .header-eyebrow { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+  .header-title   { font-family:'DM Serif Display',serif; font-size:40px; color:#fff; line-height:1.1; margin-bottom:8px; }
+  .header-sub     { color:rgba(255,255,255,0.5); font-size:14px; font-weight:300; letter-spacing:0.04em; }
+
+  .report-body { max-width:860px; margin:0 auto; padding:48px 32px 80px; }
+
+  .section { margin-bottom:48px; animation:fadeUp 0.5s ease both; }
+  .section:nth-child(1){animation-delay:0.05s;} .section:nth-child(2){animation-delay:0.08s;}
+  .section:nth-child(3){animation-delay:0.11s;} .section:nth-child(4){animation-delay:0.14s;}
+  .section:nth-child(5){animation-delay:0.17s;} .section:nth-child(6){animation-delay:0.20s;}
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+
+  .section-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .section-title { font-family:'DM Serif Display',serif; font-size:22px; color:var(--blue-deep); margin-bottom:20px; padding-bottom:10px; border-bottom:1.5px solid var(--rule); }
+
+  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:8px; overflow:hidden; }
+  .info-cell { background:var(--bg-card); padding:14px 20px; }
+  .info-cell.full { grid-column:1/-1; }
+  .info-key { font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px; }
+  .info-val { font-size:14px; font-weight:500; color:var(--ink); }
+
+  .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+  .badge-green { background:var(--green-bg); color:var(--green); }
+  .badge-amber { background:var(--amber-bg); color:var(--amber); }
+  .badge-red   { background:var(--red-bg);   color:var(--red); }
+
+  /* Journey */
+  .journey { display:flex; flex-direction:column; gap:0; }
+  .journey-row { display:grid; grid-template-columns:200px 1fr; gap:0; position:relative; }
+  .journey-row:not(:last-child)::after { content:''; position:absolute; left:193px; top:34px; bottom:-10px; width:1px; background:var(--rule); }
+  .journey-stage { padding:16px 20px 16px 0; display:flex; align-items:flex-start; gap:12px; }
+  .journey-dot { width:12px; height:12px; border-radius:50%; margin-top:4px; flex-shrink:0; }
+  .dot-green { background:var(--green); } .dot-amber { background:#e09a2b; } .dot-red { background:#c0392b; }
+  .journey-stage-name { font-size:12px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.06em; }
+  .journey-content { padding:12px 0 16px 20px; border-left:1px solid var(--rule); }
+  .journey-result { font-weight:600; font-size:14px; margin-bottom:3px; }
+  .journey-detail { font-size:13px; color:var(--ink-soft); }
+
+  /* Scorecard grid */
+  .scorecard { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:8px; overflow:hidden; margin-bottom:16px; }
+  .scorecard-cell { background:var(--bg-card); padding:14px 18px; }
+  .scorecard-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:6px; }
+  .scorecard-val { font-family:'DM Serif Display',serif; font-size:22px; color:var(--blue-deep); }
+  .scorecard-sub  { font-size:12px; color:var(--ink-mute); margin-top:2px; }
+  .scorecard-band { font-size:12px; font-weight:600; margin-top:4px; }
+
+  /* Score progress bars */
+  .score-bar-wrap { margin-top:6px; }
+  .score-bar-track { height:5px; background:var(--rule); border-radius:3px; overflow:hidden; }
+  .score-bar-fill  { height:100%; border-radius:3px; }
+  .bar-red   { background:#c0392b; } .bar-amber { background:#e09a2b; } .bar-green { background:var(--green); }
+
+  /* Round card */
+  .round-card { background:var(--bg-card); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin-bottom:16px; }
+  .round-card:last-child { margin-bottom:0; }
+  .round-header { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1px solid var(--rule); }
+  .round-header-left { display:flex; align-items:center; gap:14px; }
+  .round-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .round-icon-amber { background:var(--amber-bg); } .round-icon-red { background:var(--red-bg); } .round-icon-green { background:var(--green-bg); }
+  .round-name { font-family:'DM Serif Display',serif; font-size:17px; color:var(--blue-deep); }
+  .round-meta { font-size:12px; color:var(--ink-mute); margin-top:1px; }
+  .round-body { padding:20px 24px; display:flex; flex-direction:column; gap:18px; }
+
+  .qa-block {}
+  .qa-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .qa-item { margin-bottom:14px; }
+  .qa-item:last-child { margin-bottom:0; }
+  .qa-q { font-size:13px; font-weight:600; color:var(--blue-deep); margin-bottom:5px; }
+  .qa-a { font-size:13px; color:var(--ink-soft); line-height:1.7; padding-left:14px; border-left:2px solid var(--rule); }
+  .qa-verdict { display:inline-block; margin-top:6px; font-size:11px; font-weight:600; letter-spacing:0.06em; padding:2px 8px; border-radius:4px; }
+  .verdict-good { background:var(--green-bg); color:var(--green); }
+  .verdict-mid  { background:var(--amber-bg); color:var(--amber); }
+  .verdict-bad  { background:var(--red-bg);   color:var(--red); }
+  .divider { height:1px; background:var(--rule); }
+  .round-remarks { padding:16px 24px; background:#f0ede6; border-top:1px solid var(--rule); font-size:13px; color:var(--ink-soft); font-style:italic; }
+  .round-remarks strong { color:var(--ink); font-style:normal; }
+
+  /* Score box */
+  .score-box { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .score-cell { background:var(--bg-card); border:1px solid var(--rule); border-radius:8px; padding:18px 22px; text-align:center; }
+  .score-cell-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:8px; }
+  .score-big { font-family:'DM Serif Display',serif; font-size:36px; line-height:1; }
+  .score-big span { font-size:16px; color:var(--ink-mute); }
+
+  /* Overall */
+  .overall-card { background:var(--bg-card); border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+  .overall-summary { padding:24px 28px; border-bottom:1px solid var(--rule); font-size:14px; color:var(--ink-soft); line-height:1.8; }
+  .overall-block { padding:20px 28px; border-bottom:1px solid var(--rule); }
+  .overall-block:last-child { border-bottom:none; }
+  .overall-block-title { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:14px; }
+  .title-green { color:var(--green); } .title-red { color:var(--red); } .title-blue { color:var(--blue-mid); } .title-amber { color:var(--amber); }
+  .bullet-list { display:flex; flex-direction:column; gap:10px; }
+  .bullet-item { display:flex; gap:12px; align-items:flex-start; font-size:13.5px; }
+  .bullet-dot { width:6px; height:6px; border-radius:50%; margin-top:7px; flex-shrink:0; }
+  .bdot-green { background:var(--green); } .bdot-red { background:var(--red); }
+  .bdot-blue  { background:var(--blue-mid); } .bdot-amber { background:#e09a2b; }
+  .bullet-label { font-weight:700; color:var(--ink); }
+  .bullet-text  { color:var(--ink-soft); }
+
+  code { font-family:'DM Mono',monospace; font-size:12px; background:#e8e4dc; padding:1px 5px; border-radius:3px; }
+
+  .report-footer { text-align:center; padding:24px; font-size:11px; color:var(--ink-mute); font-family:'DM Mono',monospace; letter-spacing:0.06em; border-top:1px solid var(--rule); }
+
+  @media (max-width:600px) {
+    .report-header { padding:36px 24px 32px; } .header-title { font-size:28px; }
+    .info-grid, .score-box, .scorecard { grid-template-columns:1fr; }
+    .journey-row { grid-template-columns:140px 1fr; }
+    .journey-row:not(:last-child)::after { left:133px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="header-eyebrow">NxtWave Placement Process · Full Journey Report</div>
+  <div class="header-title">Kagitha Naga Venkata Sai Ram</div>
+  <div class="header-sub">Candidate Interview Evaluation Report &nbsp;·&nbsp; Frontend / Full Stack Developer Role</div>
+</header>
+
+<main class="report-body">
+
+  <!-- 1. CANDIDATE INFORMATION -->
+  <section class="section">
+    <div class="section-label">Section 01</div>
+    <div class="section-title">Candidate Information</div>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-key">Candidate Name</div>
+        <div class="info-val">Kagitha Naga Venkata Sai Ram</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Candidate ID</div>
+        <div class="info-val" style="font-family:'DM Mono',monospace;font-size:12px;">4cd2a6ab-9b51-475f-ab94-f2be13122c3c</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Year of Graduation</div>
+        <div class="info-val">2026</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Cycle</div>
+        <div class="info-val">Cycle 1 &nbsp;·&nbsp; Offline Assessment: Feb 8, 2026</div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Projects &amp; Stack</div>
+        <div class="info-val" style="font-weight:400;font-size:13.5px;color:var(--ink-soft);">Online Code Editor / Compiler (React + external API, deployed), Fashion Store e-commerce (React + PostgreSQL, incomplete), LMS platform (hackathon, code lost). Skills: React, Next.js, TypeScript, PostgreSQL, REST APIs.</div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Final Status</div>
+        <div class="info-val"><span class="badge badge-amber">Satisfactory — Conditional Hire</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PLACEMENT JOURNEY -->
+  <section class="section">
+    <div class="section-label">Section 02</div>
+    <div class="section-title">Placement Journey Overview</div>
+    <div class="journey">
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-green"></div>
+          <div class="journey-stage-name">Offline Assessment</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--green);">Cleared — Moved to TR-2</div>
+          <div class="journey-detail">February 8, 2026 · Cycle 1</div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-amber"></div>
+          <div class="journey-stage-name">TR-1</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--amber);">Satisfactory — Conditional Hire</div>
+          <div class="journey-detail">April 28, 2026 · Interviewer: Tahseen · Duration: 1 hr · Score: 9.25 / 15 · Answered most questions but lacks depth and implementation precision.</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-track"><div class="score-bar-fill bar-amber" style="width:61.7%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-amber"></div>
+          <div class="journey-stage-name">TR-2</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--amber);">Completed — Evaluation Pending</div>
+          <div class="journey-detail">Interviewer: Microsoft SDE2 (Ma) · DSA + Full Stack Deep Dive · Score pending final assessment.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TR-1 -->
+  <section class="section">
+    <div class="section-label">Section 03</div>
+    <div class="section-title">Technical Round 1 (TR-1)</div>
+
+    <!-- Scorecard -->
+    <div class="scorecard">
+      <div class="scorecard-cell">
+        <div class="scorecard-label">Part 1 — Assignment Drill-Down</div>
+        <div class="scorecard-val">3.33<span style="font-size:14px;color:var(--ink-mute);"> / 5</span></div>
+        <div class="scorecard-sub">Solution Ownership · Architecture · Edge Cases</div>
+        <div class="scorecard-band" style="color:var(--amber);">Adequate with gaps</div>
+      </div>
+      <div class="scorecard-cell">
+        <div class="scorecard-label">Part 2 — Frontend Conceptual</div>
+        <div class="scorecard-val">3.25<span style="font-size:14px;color:var(--ink-mute);"> / 5</span></div>
+        <div class="scorecard-sub">JS · React · HTML/CSS · REST APIs</div>
+        <div class="scorecard-band" style="color:var(--amber);">Functional, misses best practices</div>
+      </div>
+      <div class="scorecard-cell">
+        <div class="scorecard-label">Part 3 — React Live Coding</div>
+        <div class="scorecard-val">2.67<span style="font-size:14px;color:var(--ink-mute);"> / 5</span></div>
+        <div class="scorecard-sub">Breakdown · Hooks Usage · Code Structure</div>
+        <div class="scorecard-band" style="color:var(--red);">Significant errors in implementation</div>
+      </div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-cell">
+        <div class="score-cell-label">TR-1 Total Score</div>
+        <div class="score-big" style="color:var(--amber);">9.25<span> / 15</span></div>
+        <div style="font-size:11px;color:var(--amber);margin-top:4px;">Satisfactory — Conditional Hire</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-cell-label">Interviewer</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--blue-deep);line-height:1.2;">Tahseen</div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:4px;">April 28, 2026 · 3:00 PM · 1 hr &nbsp;<a href="https://drive.google.com/file/d/10qPpvXOdzfRZ_MpzeB1tBF9bs4n0u0sY/view?usp=drivesdk" target="_blank" style="color:var(--blue-mid);text-decoration:none;border-bottom:1px solid var(--blue-light);">Recording ↗</a></div>
+      </div>
+    </div>
+
+    <!-- Part 1 -->
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;margin-top:24px;">Part 1 — Take-Home Assignment Drill-Down</div>
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">📋</div>
+          <div>
+            <div class="round-name">Assignment Walkthrough — React Listing App</div>
+            <div class="round-meta">Solution Ownership 4/5 · Architecture 3/5 · Edge Cases 3/5 · Avg: 3.33/5</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">3.33 / 5</span>
+      </div>
+      <div class="round-body">
+        <div class="qa-block">
+          <div class="qa-item">
+            <div class="qa-q">Walk through the take-home assessment solution — routing, state management, filtering, API integration.</div>
+            <div class="qa-a">Explained React routing setup, Layout component wrapping sidebar and page content, and data fetching using useEffect. Correctly described state-driven re-fetching when filter/sort parameters change. Demonstrated the details page with useParams for dynamic routing. However, did not implement filtering logic on the frontend — passed all parameters directly to the provided API. When questioned, candidate could not confirm whether filtering was expected to be client-side or API-side, and could not explain why certain test cases weren't passing (nav link naming mismatch).
+              <span class="qa-verdict verdict-mid">~ Clear solution ownership but incomplete implementation; edge cases and test case failures not diagnosed</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-item">
+            <div class="qa-q">Why were some test cases failing (e.g., nav link name mismatch)?</div>
+            <div class="qa-a">Stated the nav link was named "dashboard" as specified, but could not identify root cause of test failures. Explained the visual layout matched the expected output, pointing to a functional issue rather than structural one. Did not debug or propose a fix.
+              <span class="qa-verdict verdict-bad">✗ Could not diagnose or resolve test failures</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-item">
+            <div class="qa-q">HTML/CSS assessment — Bootstrap-based restaurant layout (67% visual score).</div>
+            <div class="qa-a">Correctly used Bootstrap navbar, flexbox sections, anchor tags, and semantic HTML structure. Score was 67% due to size mismatches (height, width, font-size) as the problem statement did not specify exact values. Explanation was clear and concise — identified sizing as the only diff.
+              <span class="qa-verdict verdict-mid">~ Good structural understanding; pixel-level sizing not addressed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="round-remarks">
+        <strong>Assessor Note:</strong> Solution Ownership rated 4/5 — clear and logical walkthrough. Architecture 3/5 — reasonable but no alternatives considered. Edge Cases 3/5 — correct walkthrough but skips edge cases.
+      </div>
+    </div>
+
+    <!-- Part 2 -->
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;margin-top:24px;">Part 2 — Frontend Conceptual Discussion</div>
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">💡</div>
+          <div>
+            <div class="round-name">JS · React · HTML/CSS · REST APIs</div>
+            <div class="round-meta">JS 4/5 · React 3/5 · HTML+CSS 3/5 · REST APIs 3/5 · Avg: 3.25/5</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">3.25 / 5</span>
+      </div>
+      <div class="round-body">
+        <div class="qa-block">
+          <div class="qa-label">JavaScript</div>
+          <div class="qa-item">
+            <div class="qa-q">HTTP response codes (200, 201, 400, 404, 500). GET vs POST differences.</div>
+            <div class="qa-a">Correctly identified 200 (OK), 404 (not found), 500 (server error). Did not know 201 (Created). Confused GET vs POST — stated POST is "secure/encrypted" and GET is not; could not correctly explain the functional difference (idempotency, body vs query params, server-side semantics). When pressed, retracted the encryption claim but could not give the correct explanation.
+              <span class="qa-verdict verdict-mid">~ Common codes known; 201 and GET/POST semantics not understood</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Pure vs impure functions.</div>
+            <div class="qa-a">No idea. Skipped.
+              <span class="qa-verdict verdict-bad">✗ Not known</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Finally block, call by value vs call by reference, arrow functions.</div>
+            <div class="qa-a">Finally block: correctly explained executes after try/catch regardless of outcome. Call by value/reference: stated JavaScript is "call by reference" — partially incorrect (primitives are passed by value, objects by reference). Arrow functions: knew they cannot be hoisted but explanation was shallow and drifted to anonymous functions without completing the thought.
+              <span class="qa-verdict verdict-mid">~ Finally block correct; primitives vs reference types confused; arrow functions incomplete</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">React</div>
+          <div class="qa-item">
+            <div class="qa-q">Virtual DOM, class components, hooks — purpose and benefits.</div>
+            <div class="qa-a">Virtual DOM: correctly explained React creates a virtual copy, diffs it with the real DOM on state change, and applies only changed parts for performance. When asked about the diffing algorithm, guessed "BFS" — not incorrect as a traversal but did not name the reconciliation algorithm. Class components: correctly described extending React.Component, render(), this.state, and this.setState. Hooks: correctly explained they bring state and side effects to functional components, listed useState and useEffect with accurate descriptions.
+              <span class="qa-verdict verdict-good">✓ Virtual DOM and hooks explained correctly; class components accurate</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">React: library or framework?</div>
+            <div class="qa-a">Correctly identified React as a library. Also mentioned Solid.js as an alternative with no Virtual DOM and larger performance potential, though noted its smaller ecosystem. Shows awareness beyond core React.
+              <span class="qa-verdict verdict-good">✓ Correct — bonus knowledge of Solid.js</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">HTML + CSS</div>
+          <div class="qa-item">
+            <div class="qa-q">Difference between head, header, and heading in HTML.</div>
+            <div class="qa-a">Correctly explained: <code>&lt;head&gt;</code> contains metadata (title, links, scripts); <code>&lt;header&gt;</code> is a semantic body element for page/section headings. Slightly confused heading (h1–h6) with header tag but recovered and explained semantic HTML and accessibility purpose.
+              <span class="qa-verdict verdict-mid">~ Mostly correct; minor confusion between header and heading</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How to create a table in HTML.</div>
+            <div class="qa-a">Correctly described table, tr, th, td, thead, tbody structure.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">REST APIs</div>
+          <div class="qa-item">
+            <div class="qa-q">API integration — code editor project, fetch/axios, state persistence.</div>
+            <div class="qa-a">Described the code editor architecture clearly: code state in parent, passed down to editor component, sent to API on run. Correctly noted that code is not persisted — stated localStorage could be used but wasn't implemented. Showed comfort with API calls but weak on error handling (assessor note: weak error handling in practical work).
+              <span class="qa-verdict verdict-mid">~ Fetch concept sound; error handling and persistence not implemented</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="round-remarks">
+        <strong>Assessor Note:</strong> JS rated 4/5 — solid knowledge with minor gaps. React 3/5 — functional but misses best practices. HTML+CSS 3/5 — flex/grid and structure basics only. REST APIs 3/5 — basic fetch/axios, weak error handling.
+      </div>
+    </div>
+
+    <!-- Part 3 -->
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;margin-top:24px;">Part 3 — React Live Coding</div>
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-red">💻</div>
+          <div>
+            <div class="round-name">Live React Task — To-Do / Task Manager Component</div>
+            <div class="round-meta">Breakdown 3/5 · Hooks Usage 2/5 · Code Structure 3/5 · Avg: 2.67/5</div>
+          </div>
+        </div>
+        <span class="badge badge-red">2.67 / 5</span>
+      </div>
+      <div class="round-body">
+        <div class="qa-item">
+          <div class="qa-a">Attempted a task manager component (add/delete/update tasks) in React. Ran into errors after losing connection mid-implementation — the session was interrupted for 3–4 minutes due to a phone disconnection (dead battery). On reconnect, the interviewer noted code had changed and was unsure if modifications had been made during the gap. Candidate denied changes. Final output had errors. Add functionality was partially working; update and delete were incomplete. Ran out of time.
+            <span class="qa-verdict verdict-bad">✗ Incomplete — errors at submission; update/delete not finished; session interruption raised integrity concern</span>
+          </div>
+        </div>
+      </div>
+      <div class="round-remarks">
+        <strong>Assessor Note:</strong> Basic breakdown 3/5 — misses key parts. React hooks 2/5 — basics used with significant errors. Code structure 3/5 — readable but lacks modularity. Interview was disrupted mid-task. Candidate's live coding under pressure exposed implementation gaps beyond theory.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TR-2 -->
+  <section class="section">
+    <div class="section-label">Section 04</div>
+    <div class="section-title">Technical Round 2 (TR-2)</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">⚡</div>
+          <div>
+            <div class="round-name">TR-2 — Full Stack + DSA</div>
+            <div class="round-meta">Interviewer: SDE2, Microsoft (Ma) &nbsp;·&nbsp; Format: Projects + DSA + Live Coding</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">In Review</span>
+      </div>
+      <div class="round-body">
+
+        <div class="qa-block">
+          <div class="qa-label">Projects — Fashion Store &amp; Code Editor</div>
+          <div class="qa-item">
+            <div class="qa-q">Fashion Store e-commerce — stack, database choice, functionality.</div>
+            <div class="qa-a">Described a CRUD e-commerce app with PostgreSQL. Stated choice of PostgreSQL because it is "more scalable and efficient for these operations" — a reasonable answer though lacked deeper justification (ACID, relational data model for orders/products). Functionality: product listing, auth-gated cart, order placement. No payment integration. Concurrency not measured. Acknowledged the project is incomplete.
+              <span class="qa-verdict verdict-mid">~ Reasonable project scope; DB rationale shallow; incomplete</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Code editor — how is it different from other online compilers?</div>
+            <div class="qa-a">Honestly stated there is no functional difference — built it for personal use due to ads and poor UI on public editors. Clean, self-aware answer. Backend API is down (free-tier service gone). No storage implemented.
+              <span class="qa-verdict verdict-good">✓ Honest, self-aware — demonstrates initiative beyond coursework</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="qa-block">
+          <div class="qa-label">Take-Home Assessment Review</div>
+          <div class="qa-item">
+            <div class="qa-q">Explain the React listing app: components, state, search, filtering, details page.</div>
+            <div class="qa-a">Clearly walked through routing with Layout wrapper, data fetching with useEffect, state-driven API calls on filter change, and dynamic route details page with useParams. Acknowledged some test cases did not pass without being able to explain why. Did not implement client-side filtering.
+              <span class="qa-verdict verdict-mid">~ Good structural explanation; test case failures unresolved; filtering not client-side</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="qa-block">
+          <div class="qa-label">DSA — Problem 1: Car Fleet (Hard)</div>
+          <div class="qa-item">
+            <div class="qa-q">Given positions and speeds of cars, determine how many fleets reach the target.</div>
+            <div class="qa-a">Did not understand the problem. After the interviewer explained it, proposed adding position + speed to check for fleet formation — mathematically incorrect. Could not progress. Interviewer moved to a different question.
+              <span class="qa-verdict verdict-bad">✗ Could not approach — moved to simpler problem</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="qa-block">
+          <div class="qa-label">DSA — Problem 2: Daily Temperatures (Medium)</div>
+          <div class="qa-item">
+            <div class="qa-q">Given an array of temperatures, return the number of days until a warmer temperature for each day.</div>
+            <div class="qa-a">Correctly understood and explained the problem. Proposed an O(n²) brute-force approach — two loops to find the next warmer day. Could not optimise to O(n) using a monotonic stack when asked. Began coding but the solution had errors. Spent significant time debugging but could not fix within time. Final submission had issues and time expired.
+              <span class="qa-verdict verdict-mid">~ Problem understood; O(n²) approach only; implementation errors; not solved</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="round-remarks">
+        <strong>TR-2 Summary:</strong> Project explanations were clear and well-structured. DSA remains a significant weakness — unable to approach Hard-level problems, and could not implement even an O(n²) solution cleanly for a Medium-level problem. The session ended with the coding question unresolved.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OVERALL COMMENTS -->
+  <section class="section">
+    <div class="section-label">Section 05</div>
+    <div class="section-title">Overall Comments &amp; Recommendation</div>
+
+    <div class="overall-card">
+      <div class="overall-summary">
+        Sai Ram is a frontend-focused developer with genuine initiative — he built a personal code editor, chose PostgreSQL for his e-commerce project with reasonable justification, and demonstrates clear project ownership. His conceptual understanding of React (Virtual DOM, hooks, routing, class components) is functional, and his project walkthroughs are well-structured. However, implementation depth consistently falls short: live coding had significant errors, DSA is below the level expected for SDE roles, REST API semantics (GET vs POST, HTTP codes) have notable gaps, and JavaScript fundamentals (pure functions, call by value/reference, arrow function details) need reinforcement. TR-1 scored 9.25/15 — Satisfactory Conditional Hire. TR-2 remained unresolved on DSA.
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-green">Strengths</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">React Fundamentals: </span><span class="bullet-text">Virtual DOM, hooks (useState, useEffect), class components, routing (useParams, Link, useNavigate) all explained correctly and with confidence.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Project Ownership: </span><span class="bullet-text">Clear, structured walkthroughs of all projects — state flows, component hierarchy, API integration. Not bluffing on what he does or doesn't know.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Initiative: </span><span class="bullet-text">Built a personal code editor to solve a real personal frustration (ads, poor UI on public tools). Shows product thinking beyond assigned work.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">HTML/CSS: </span><span class="bullet-text">Semantic structure, Bootstrap, flexbox layout, table creation — all correct. Understands the purpose of semantic tags for accessibility.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-red">Areas for Improvement</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">DSA: </span><span class="bullet-text">Could not approach a Hard-level problem. Could not implement a Medium-level O(n²) solution cleanly under time pressure. Monotonic stack pattern (Daily Temperatures optimal solution) not known.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">JavaScript Depth: </span><span class="bullet-text">Pure/impure functions unknown. Call by value vs reference for primitives vs objects confused. Arrow function hoisting explanation incomplete. GET vs POST semantics wrong (encryption misconception).</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">React Live Coding: </span><span class="bullet-text">Significant errors in live implementation. Update and delete functionality not completed. Hooks usage in practice (2/5) does not match theoretical knowledge.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Error Handling &amp; Edge Cases: </span><span class="bullet-text">No error handling in REST API calls. Test case failures in assessment not diagnosed. Edge cases consistently skipped in reasoning.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Project Completeness: </span><span class="bullet-text">Both major projects are incomplete (payment missing in e-commerce, API down in code editor). Portfolio needs at least one fully deployed, end-to-end working application.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-blue">Recommendation</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Current Status: </span><span class="bullet-text">Satisfactory — Conditional Hire. TR-1 score (9.25/15) is above the minimum threshold. Re-attempt or conditional progression based on TR-2 final score. Candidate needs to demonstrate stronger implementation skills before being hire-ready at a competitive SDE level.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Priority 1 — DSA Practice: </span><span class="bullet-text">Solve 3 LeetCode Medium problems daily. Focus on: stack patterns (monotonic stack), two-pointer, sliding window, and basic graph traversal. Learn to derive O(n) solutions from brute-force O(n²) approaches.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Priority 2 — JavaScript Fundamentals: </span><span class="bullet-text">Study: pure vs impure functions, closures, hoisting, call stack, primitive vs reference types, HTTP methods and status codes (100–500 series).</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Priority 3 — Live Coding Practice: </span><span class="bullet-text">Build 5 React components under a 30-minute timer each week: CRUD task manager, search-filter list, paginated table, form with validation, API-connected component with loading/error states.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Priority 4 — Complete a Project End-to-End: </span><span class="bullet-text">Finish the Fashion Store with a working backend, deploy it, add proper error handling and loading states. A live, complete project is the most impactful portfolio asset.</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  Report generated by NxtWave Interview Evaluation System &nbsp;·&nbsp; Cycle 1 &nbsp;·&nbsp; TR-1 Status: Satisfactory — Conditional Hire · Score: 9.25 / 15
+</footer>
+
+</body>
+</html>

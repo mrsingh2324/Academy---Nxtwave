@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Evaluation — Saravanan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --border: #e0ddd6;
+    --border2: #ccc9c0;
+    --text: #1a1a1a;
+    --muted: #888;
+    --accent: #8b6914;
+    --accent2: #6b4f10;
+    --reject: #c0392b;
+    --reject-bg: #fdf2f1;
+    --good: #1a7a3c;
+    --good-bg: #f0faf4;
+    --star-fill: #c8a030;
+    --star-empty: #ddd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 40px;
+    margin-bottom: 50px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .header h1 span {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* Status badge */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--reject-bg);
+    border: 1px solid var(--reject);
+    color: #e74c3c;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-top: 20px;
+  }
+
+  .status-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--reject);
+    border-radius: 50%;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 50px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+  .section:nth-child(6) { animation-delay: 0.5s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    border: 1px solid var(--accent);
+    padding: 3px 7px;
+    border-radius: 3px;
+    opacity: 0.7;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--accent2);
+    letter-spacing: 0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border2); }
+
+  /* Communication */
+  .comm-rating {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .comm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-width: 120px;
+  }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+  }
+
+  .star {
+    font-size: 16px;
+    line-height: 1;
+  }
+  .star.filled { color: var(--star-fill); }
+  .star.empty  { color: var(--star-empty); }
+
+  .score-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    margin-left: 4px;
+  }
+
+  .card-note {
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.7;
+    margin-top: 10px;
+    font-style: italic;
+    border-left: 2px solid var(--border2);
+    padding-left: 14px;
+  }
+
+  /* Problem card */
+  .problem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .problem-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  .leetcode-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid currentColor;
+    padding: 4px 10px;
+    border-radius: 3px;
+    opacity: 0.7;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+
+  .leetcode-link:hover { opacity: 1; }
+
+  .problem-q {
+    font-size: 13px;
+    color: #555;
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .rating-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-width: 130px;
+  }
+
+  /* Rapid fire */
+  .rf-q { font-size: 13.5px; color: #555; margin-bottom: 10px; }
+  .rf-q strong { color: var(--text); font-weight: 500; }
+  .rf-a { font-size: 13px; color: #555; line-height: 1.65; border-left: 2px solid var(--border2); padding-left: 14px; font-style: italic; }
+
+  /* Scores */
+  .scores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .score-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .score-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    color: #e74c3c;
+    line-height: 1;
+  }
+
+  .score-big span {
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  /* Two-col layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .strength-card { background: var(--good-bg); border: 1px solid #a8dfc0; border-radius: 8px; padding: 20px 24px; }
+  .weakness-card { background: var(--reject-bg); border: 1px solid #f0b8b2; border-radius: 8px; padding: 20px 24px; }
+
+  .sw-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .strength-card .sw-title { color: #1a7a3c; }
+  .weakness-card .sw-title { color: #c0392b; }
+
+  .sw-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sw-list li { font-size: 13px; line-height: 1.5; color: #444; padding-left: 16px; position: relative; }
+
+  .sw-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  /* Recommendation */
+  .rec-box { background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; padding: 28px 32px; font-size: 14px; line-height: 1.8; color: #444; }
+  .rec-box p { margin-bottom: 16px; }
+  .rec-box p:last-child { margin-bottom: 0; }
+
+  .roadmap { background: var(--surface2); border-radius: 6px; padding: 16px 20px; margin-top: 16px; font-family: 'DM Mono', monospace; font-size: 12px; line-height: 2; color: #555; }
+
+  .roadmap-title {
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+
+  .roadmap-row { display: flex; gap: 10px; }
+  .roadmap-weeks { color: var(--accent); min-width: 100px; }
+
+  /* Footer */
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 36px 20px 60px; }
+    .two-col, .scores-grid { grid-template-columns: 1fr; }
+    .problem-header { flex-direction: column; }
+    .header-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <div class="header-eyebrow">NxtWave · Technical Interview Assessment</div>
+    <h1>Candidate Evaluation<br><span>Saravanan</span></h1>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Interview Date</span>
+        <span class="meta-value">February 12, 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Offline Test Date</span>
+        <span class="meta-value">February 8, 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Final Status Date</span>
+        <span class="meta-value">February 17, 2026</span>
+      </div>
+    </div>
+    <div class="status-badge">Rejected — Not Interview Ready</div>
+  </div>
+
+  <!-- ── 1. CANDIDATE INFO / COMMUNICATION ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Communication</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="comm-rating">
+        <span class="comm-label">Communication</span>
+        <div class="stars">
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star empty">★</span>
+        </div>
+        <span class="score-num">4 / 5</span>
+      </div>
+      <p class="card-note">Communicated thoughts clearly and without struggle. Honest about knowledge gaps — immediately acknowledged when he had not practised tree problems. Good verbal articulation throughout.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Background</div>
+      <p style="font-size:14px;color:#444;line-height:1.7;">Undergraduate student (IT stream) at an engineering college in Chennai. Working on front-end development projects — built static, dynamic, and responsive web applications using HTML, CSS, JavaScript, Node.js, and SQLite. Has participated and won coding competitions at college-level events.</p>
+    </div>
+  </div>
+
+  <!-- ── 2. CODING PROBLEMS ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Coding Problems</span>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Problem 1 -->
+    <div class="card">
+      <div class="problem-header">
+        <div class="problem-title">Problem 1 — Max Chunks to Make Sorted</div>
+        <a class="leetcode-link" href="https://leetcode.com/problems/max-chunks-to-make-sorted/" target="_blank">LeetCode ↗</a>
+      </div>
+      <div class="problem-q">
+        Given an integer array <code>arr</code> that is a permutation of [0, 1, ..., n-1], split it into the maximum number of chunks such that individually sorting each chunk and concatenating them results in a fully sorted array. Return the maximum number of chunks.
+      </div>
+
+      <div class="rating-row">
+        <span class="rating-label">Problem Solving</span>
+        <div class="stars">
+          <span class="star filled">★</span>
+          <span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <span class="score-num">1 / 5</span>
+      </div>
+      <p class="card-note" style="margin-bottom:12px;">Took significant time to understand the question. Required many examples and hints from the interviewer before grasping the problem at a deeper level. Fixated on the examples provided rather than thinking in generalisations — struggled to handle edge cases not present in the problem statement. Could only arrive at a brute-force O(N²) approach and could not progress toward an optimal solution even with guidance.</p>
+
+      <div class="rating-row">
+        <span class="rating-label">Code Implementation</span>
+        <div class="stars">
+          <span class="star filled">★</span>
+          <span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <span class="score-num">1 / 5</span>
+      </div>
+      <p class="card-note">Started writing code but repeatedly went back to debugging intermediate array splits instead of completing the logic. Wasted significant time on this habit. Even after being prompted to push through and complete the code, could not finish a working implementation. No solution submitted.</p>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="card">
+      <div class="problem-header">
+        <div class="problem-title">Problem 2 — Binary Tree Level Order Traversal II</div>
+        <a class="leetcode-link" href="https://leetcode.com/problems/binary-tree-level-order-traversal-ii/" target="_blank">LeetCode ↗</a>
+      </div>
+      <div class="problem-q">
+        Given the root of a binary tree, return the bottom-up level order traversal of its node values (i.e., from the leaf level up to the root level, left to right at each level).
+      </div>
+
+      <div class="rating-row">
+        <span class="rating-label">Problem Solving</span>
+        <div class="stars">
+          <span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <span class="score-num">0 / 5</span>
+      </div>
+      <p class="card-note" style="margin-bottom:12px;">Correctly read and understood the problem — identified that output should go from leaf level upward. However, immediately disclosed he had only studied the concept of trees and never solved a tree problem. Could not think of any approach. Interviewer redirected him back to Problem 1 to use remaining time.</p>
+
+      <div class="rating-row">
+        <span class="rating-label">Code Implementation</span>
+        <div class="stars">
+          <span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <span class="score-num">0 / 5</span>
+      </div>
+      <p class="card-note">Did not attempt. No code written.</p>
+    </div>
+  </div>
+
+  <!-- ── 3. DSA THEORY & RAPID FIRE ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">DSA Theory &amp; Rapid Fire</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+      <p class="rf-q"><strong>Q1: Implement a Queue Using a Stack</strong><br>How would you implement a queue using only a stack data structure, such that push and pop operations mimic queue (FIFO) behaviour?</p>
+      <p class="rf-a">Knew that stack follows LIFO and queue follows FIFO. Suggested maintaining two pointers — one at the top and one at the bottom — to simulate FIFO, but could not see why this violates the stack's LIFO constraint. When the interviewer clarified that index-bypassing is not allowed, the candidate tried using a 'next top' variable concept but could not complete the thought. No valid approach arrived at.</p>
+      <div class="rating-row" style="margin-top:14px;">
+        <span class="rating-label">Rating</span>
+        <div class="stars">
+          <span class="star filled">★</span>
+          <span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <span class="score-num">1 / 5</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="rf-q"><strong>Q2: Merge Multiple Sorted Data Streams</strong><br>How would you merge multiple sorted data streams?</p>
+      <p class="rf-a">Immediately stated he had no knowledge of data streams and gave up on the question without any attempt.</p>
+      <div class="rating-row" style="margin-top:14px;">
+        <span class="rating-label">Rating</span>
+        <div class="stars">
+          <span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <span class="score-num">0 / 5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 4. SCORES ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Scores &amp; Final Status</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="scores-grid">
+      <div class="score-card">
+        <div class="score-card-label">Interviewer Score</div>
+        <div class="score-big">10<span> / 100</span></div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">NxtWave Team Score</div>
+        <div class="score-big">10<span> / 100</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Remarks</div>
+      <p style="font-size:13.5px;color:#444;line-height:1.7;">Candidate is far from interview-ready. Has no working knowledge of Trees, Graphs, Recursion, or DP. Could not solve any problem independently. Lacks both problem-solving intuition and implementation practice.</p>
+      <div style="margin-top:12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:var(--muted);">Audit Note: <span style="color:#888;">Audit not done — status considered per interviewer remarks.</span></div>
+    </div>
+  </div>
+
+  <!-- ── 5. OVERALL COMMENTS ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Overall Comments</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <p style="font-size:14px;color:#444;line-height:1.8;">Saravanan communicates well and is refreshingly honest about the boundaries of his knowledge — both qualities that will serve him as he grows. However, his DSA preparation is at a very early stage. He has conceptual awareness of some topics (stacks, queues, LIFO/FIFO, basic arrays) but has not practised problem-solving to any meaningful depth. He has never solved a tree problem, has no exposure to graphs, recursion, or dynamic programming, and struggled to complete even the brute-force implementation of the one problem he engaged with most.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="strength-card">
+        <div class="sw-title">Strengths</div>
+        <ul class="sw-list">
+          <li>Clear verbal communication — articulates thoughts without hesitation</li>
+          <li>Honest and self-aware — immediately flagged unfamiliar topics</li>
+          <li>Basic front-end project experience (HTML, CSS, JS, Node.js, SQLite)</li>
+          <li>Understands LIFO/FIFO principles; can read problem statements accurately</li>
+        </ul>
+      </div>
+      <div class="weakness-card">
+        <div class="sw-title">Areas for Improvement</div>
+        <ul class="sw-list">
+          <li>Problem-solving intuition — must generalise beyond given examples</li>
+          <li>DSA fundamentals — trees, graphs, recursion, DP (not just concept awareness)</li>
+          <li>Coding discipline — write-first, test-later approach required</li>
+          <li>Interview time awareness — needs timed mock interview practice</li>
+          <li>Optimal thinking — brute force first, then push toward efficiency</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 6. RECOMMENDATION ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Recommendation</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="rec-box">
+      <p>Rejected — not ready for hire at this stage. Saravanan needs a complete, ground-up DSA preparation plan before he can be considered for a technical role.</p>
+      <p>A structured 2-month roadmap is recommended:</p>
+      <div class="roadmap">
+        <div class="roadmap-title">2-Month Roadmap (8 Weeks)</div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 01</span><span>Arrays — basics, two-pointer, sliding window</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 02</span><span>Strings &amp; Linked Lists</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 03</span><span>Stacks &amp; Queues (incl. queue-from-stack)</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 04</span><span>Trees — structure, traversals, height problems</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 05</span><span>BFS &amp; DFS — trees and grids</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 06</span><span>Graphs &amp; Recursion fundamentals</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 07</span><span>Dynamic Programming — 1D and 2D patterns</span></div>
+        <div class="roadmap-row"><span class="roadmap-weeks">Week 08</span><span>Mixed medium problems &amp; Timed Mock Interviews</span></div>
+      </div>
+      <p style="margin-top:16px;">Throughout this period, he should solve a minimum of 2–3 LeetCode problems daily and begin timed mock interviews in the final week. His honest self-assessment is a genuine asset — if he follows a disciplined study routine over these two months, he has the communication foundation to perform well in a future interview.</p>
+    </div>
+  </div>
+
+  <div class="footer">Report generated by NxtWave Interview Evaluation System</div>
+</div>
+</body>
+</html>

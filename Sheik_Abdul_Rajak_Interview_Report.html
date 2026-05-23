@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheik Abdul Rajak — Interview Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --ink-soft: #3d4f5e;
+    --ink-mute: #8a9baa;
+    --bg: #f4f1eb;
+    --bg-card: #faf8f4;
+    --blue-deep: #1a3a52;
+    --blue-mid: #2e6da4;
+    --blue-light: #d6e9f7;
+    --green: #1a5c3a;
+    --green-bg: #e6f4ed;
+    --amber: #7a4f10;
+    --amber-bg: #fef3d8;
+    --red: #8b1c1c;
+    --red-bg: #fde8e8;
+    --accent: #c8873f;
+    --rule: #d8d0c4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .report-header {
+    background: var(--blue-deep);
+    padding: 56px 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.07);
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px; color: #fff; line-height: 1.1; margin-bottom: 8px;
+  }
+  .header-sub {
+    color: rgba(255,255,255,0.5); font-size: 14px;
+    font-weight: 300; letter-spacing: 0.04em;
+  }
+
+  .report-body {
+    max-width: 860px; margin: 0 auto; padding: 48px 32px 80px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.08s; }
+  .section:nth-child(3) { animation-delay: 0.11s; }
+  .section:nth-child(4) { animation-delay: 0.14s; }
+  .section:nth-child(5) { animation-delay: 0.17s; }
+  .section:nth-child(6) { animation-delay: 0.20s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--blue-deep);
+    margin-bottom: 20px; padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+  }
+  .info-cell { background: var(--bg-card); padding: 14px 20px; }
+  .info-cell.full { grid-column: 1 / -1; }
+  .info-key {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 3px;
+  }
+  .info-val { font-size: 14px; font-weight: 500; color: var(--ink); }
+
+  .badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-red   { background: var(--red-bg);   color: var(--red); }
+
+  /* Journey */
+  .journey { display: flex; flex-direction: column; gap: 0; }
+  .journey-row {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 0; position: relative;
+  }
+  .journey-row:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 193px; top: 34px; bottom: -10px;
+    width: 1px; background: var(--rule);
+  }
+  .journey-stage {
+    padding: 16px 20px 16px 0;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .journey-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    margin-top: 4px; flex-shrink: 0;
+  }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: #e09a2b; }
+  .dot-red   { background: #c0392b; }
+  .journey-stage-name {
+    font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .journey-content { padding: 12px 0 16px 20px; border-left: 1px solid var(--rule); }
+  .journey-result { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .journey-detail { font-size: 13px; color: var(--ink-soft); }
+
+  /* Score bar */
+  .score-bar-wrap { margin-top: 6px; }
+  .score-bar-track {
+    height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden;
+  }
+  .score-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  .bar-red   { background: #c0392b; }
+  .bar-amber { background: #e09a2b; }
+  .bar-green { background: var(--green); }
+  .score-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--ink-mute); margin-top: 3px;
+  }
+
+  /* Round card */
+  .round-card {
+    background: var(--bg-card); border: 1px solid var(--rule);
+    border-radius: 10px; overflow: hidden; margin-bottom: 16px;
+  }
+  .round-card:last-child { margin-bottom: 0; }
+  .round-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; border-bottom: 1px solid var(--rule);
+  }
+  .round-header-left { display: flex; align-items: center; gap: 14px; }
+  .round-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .round-icon-amber { background: var(--amber-bg); }
+  .round-icon-red   { background: var(--red-bg); }
+  .round-icon-green { background: var(--green-bg); }
+  .round-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; color: var(--blue-deep);
+  }
+  .round-meta { font-size: 12px; color: var(--ink-mute); margin-top: 1px; }
+  .round-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+
+  .qa-block {}
+  .qa-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  .qa-item { margin-bottom: 14px; }
+  .qa-item:last-child { margin-bottom: 0; }
+  .qa-q { font-size: 13px; font-weight: 600; color: var(--blue-deep); margin-bottom: 5px; }
+  .qa-a {
+    font-size: 13px; color: var(--ink-soft);
+    line-height: 1.7; padding-left: 14px; border-left: 2px solid var(--rule);
+  }
+  .qa-verdict {
+    display: inline-block; margin-top: 6px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; padding: 2px 8px; border-radius: 4px;
+  }
+  .verdict-good { background: var(--green-bg); color: var(--green); }
+  .verdict-mid  { background: var(--amber-bg); color: var(--amber); }
+  .verdict-bad  { background: var(--red-bg);   color: var(--red); }
+
+  .divider { height: 1px; background: var(--rule); }
+
+  .round-remarks {
+    padding: 16px 24px; background: #f0ede6;
+    border-top: 1px solid var(--rule);
+    font-size: 13px; color: var(--ink-soft); font-style: italic;
+  }
+  .round-remarks strong { color: var(--ink); font-style: normal; }
+
+  /* Scores */
+  .score-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+  }
+  .score-cell {
+    background: var(--bg-card); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 18px 22px; text-align: center;
+  }
+  .score-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-mute); margin-bottom: 8px;
+  }
+  .score-big { font-family: 'DM Serif Display', serif; font-size: 36px; line-height: 1; }
+  .score-big span { font-size: 16px; color: var(--ink-mute); }
+
+  /* Overall */
+  .overall-card {
+    background: var(--bg-card); border: 1px solid var(--rule);
+    border-radius: 10px; overflow: hidden;
+  }
+  .overall-summary {
+    padding: 24px 28px; border-bottom: 1px solid var(--rule);
+    font-size: 14px; color: var(--ink-soft); line-height: 1.8;
+  }
+  .overall-block {
+    padding: 20px 28px; border-bottom: 1px solid var(--rule);
+  }
+  .overall-block:last-child { border-bottom: none; }
+  .overall-block-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .title-green { color: var(--green); }
+  .title-red   { color: var(--red); }
+  .title-blue  { color: var(--blue-mid); }
+  .title-amber { color: var(--amber); }
+
+  .bullet-list { display: flex; flex-direction: column; gap: 10px; }
+  .bullet-item { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; }
+  .bullet-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .bdot-green { background: var(--green); }
+  .bdot-red   { background: var(--red); }
+  .bdot-blue  { background: var(--blue-mid); }
+  .bdot-amber { background: #e09a2b; }
+  .bullet-label { font-weight: 700; color: var(--ink); }
+  .bullet-text  { color: var(--ink-soft); }
+
+  /* Roadmap */
+  .roadmap-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .roadmap-week {
+    background: var(--bg-card); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 16px 20px;
+  }
+  .roadmap-week-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+  .roadmap-week-title {
+    font-size: 14px; font-weight: 600; color: var(--blue-deep); margin-bottom: 8px;
+  }
+  .roadmap-week-items {
+    list-style: none; display: flex; flex-direction: column; gap: 5px;
+  }
+  .roadmap-week-items li {
+    font-size: 12.5px; color: var(--ink-soft);
+    padding-left: 12px; position: relative;
+  }
+  .roadmap-week-items li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 10px; top: 2px;
+  }
+
+  .report-footer {
+    text-align: center; padding: 24px;
+    font-size: 11px; color: var(--ink-mute);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em; border-top: 1px solid var(--rule);
+  }
+
+  code {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    background: #e8e4dc; padding: 1px 5px; border-radius: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .report-header { padding: 36px 24px 32px; }
+    .header-title { font-size: 28px; }
+    .info-grid, .score-box, .roadmap-grid { grid-template-columns: 1fr; }
+    .journey-row { grid-template-columns: 140px 1fr; }
+    .journey-row:not(:last-child)::after { left: 133px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="header-eyebrow">NxtWave Placement Process · Full Journey Report</div>
+  <div class="header-title">Sheik Abdul Rajak</div>
+  <div class="header-sub">Candidate Interview Evaluation Report &nbsp;·&nbsp; Full Stack Developer Role</div>
+</header>
+
+<main class="report-body">
+
+  <!-- 1. CANDIDATE INFORMATION -->
+  <section class="section">
+    <div class="section-label">Section 01</div>
+    <div class="section-title">Candidate Information</div>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-key">Candidate Name</div>
+        <div class="info-val">Sheik Abdul Rajak</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Candidate ID</div>
+        <div class="info-val" style="font-family:'DM Mono',monospace;font-size:12px;">7fb2179f-eab7-4d08-8fcf-22dbebc36384</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Cycle</div>
+        <div class="info-val">Cycle 1</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Bucket</div>
+        <div class="info-val">Bucket B &nbsp;<span class="badge badge-green">Offline Qualified</span></div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Projects</div>
+        <div class="info-val" style="font-weight:400;font-size:13.5px;color:var(--ink-soft);">NxtWatch (YouTube-like video streaming), Jobby App (job listing with filters), NxtTrendz (e-commerce). All built with React, React Router, Context API, JWT. Front-end internship experience (UI components in React).</div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Final Status</div>
+        <div class="info-val"><span class="badge badge-red">Not Cleared — TR-1 &amp; TR-2 Below Threshold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PLACEMENT JOURNEY -->
+  <section class="section">
+    <div class="section-label">Section 02</div>
+    <div class="section-title">Placement Journey Overview</div>
+    <div class="journey">
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-green"></div>
+          <div class="journey-stage-name">Offline Assessment</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--green);">Cleared — Bucket B Qualified</div>
+          <div class="journey-detail">Cycle 1 · Web Developer &amp; React Developer assessments attempted.</div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-red"></div>
+          <div class="journey-stage-name">TR-1</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--red);">Not Cleared &nbsp;<span style="font-size:12px;font-weight:400;color:var(--ink-mute);">(threshold: 7/10)</span></div>
+          <div class="journey-detail">Score: 6.67 / 10 &nbsp;·&nbsp; Below the 70% clearance threshold.</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-track"><div class="score-bar-fill bar-amber" style="width:66.7%"></div></div>
+            <div class="score-bar-label">6.67 / 10</div>
+          </div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-red"></div>
+          <div class="journey-stage-name">TR-2</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--red);">Not Cleared &nbsp;<span style="font-size:12px;font-weight:400;color:var(--ink-mute);">(threshold: 10.5/15)</span></div>
+          <div class="journey-detail">Score: 6.08 / 15 &nbsp;·&nbsp; Significantly below the 70% clearance threshold.</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-track"><div class="score-bar-fill bar-red" style="width:40.5%"></div></div>
+            <div class="score-bar-label">6.08 / 15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TR-1 EVALUATION -->
+  <section class="section">
+    <div class="section-label">Section 03</div>
+    <div class="section-title">Technical Round 1 (TR-1)</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-red">🔴</div>
+          <div>
+            <div class="round-name">TR-1 — Full Stack Assessment</div>
+            <div class="round-meta">Score: <span style="color:var(--red);font-weight:600;">6.67 / 10</span> &nbsp;·&nbsp; Threshold: 7 / 10 &nbsp;·&nbsp; Result: <span style="color:var(--red);font-weight:600;">Not Cleared</span></div>
+          </div>
+        </div>
+        <span class="badge badge-red">6.67 / 10</span>
+      </div>
+      <div class="round-body">
+        <div class="qa-block">
+          <div class="qa-label">Assessment Context</div>
+          <div class="qa-item">
+            <div class="qa-a">TR-1 was a structured full-stack assessment. Candidate scored 6.67/10 — 0.33 marks short of the 7/10 (70%) clearance threshold. Weak areas: project depth, React internals, and backend implementation. The score reflects partial knowledge across multiple topics without sufficient depth in any one area to cross the threshold.</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">Key Gaps Identified at TR-1</div>
+          <div class="qa-item">
+            <div class="qa-a">
+              <span class="qa-verdict verdict-bad">✗ React internals</span> Context API usage was surface-level — could not explain derived state or useMemo patterns.<br><br>
+              <span class="qa-verdict verdict-bad">✗ Backend knowledge</span> Unable to articulate Node.js/Express architecture or write API endpoints independently.<br><br>
+              <span class="qa-verdict verdict-mid">~ Projects</span> Built functional projects but relied on pre-built NxtWave backend APIs — no independent backend development demonstrated.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="round-remarks">
+        <strong>Note:</strong> Score of 6.67/10 — just below threshold. Candidate was moved to TR-2 despite not clearing TR-1, which exposed deeper gaps in full-stack and problem-solving depth.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TR-2 EVALUATION -->
+  <section class="section">
+    <div class="section-label">Section 04</div>
+    <div class="section-title">Technical Round 2 (TR-2)</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-red">🔴</div>
+          <div>
+            <div class="round-name">TR-2 — Full Stack Deep Dive</div>
+            <div class="round-meta">Score: <span style="color:var(--red);font-weight:600;">6.08 / 15</span> &nbsp;·&nbsp; Threshold: 10.5 / 15 &nbsp;·&nbsp; Result: <span style="color:var(--red);font-weight:600;">Not Cleared</span></div>
+          </div>
+        </div>
+        <span class="badge badge-red">6.08 / 15</span>
+      </div>
+
+      <div class="round-body">
+
+        <!-- Projects -->
+        <div class="qa-block">
+          <div class="qa-label">Project Deep Dive — NxtWatch (Video Streaming)</div>
+          <div class="qa-item">
+            <div class="qa-q">How did you implement the shared sidebar/header layout across routes?</div>
+            <div class="qa-a">Explained use of BrowserRouter, Link, and useNavigate for routing. Understood the concept of shared layout but could not explain outlet-based nested routing or how to structure a persistent layout wrapper cleanly.
+              <span class="qa-verdict verdict-mid">~ Basic routing known; nested layout patterns not clear</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How did you handle dynamic routes (e.g., /videos/:id)?</div>
+            <div class="qa-a">Correctly described using useParams to extract the ID from the URL and fetch the specific video using that ID.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How did you implement theme toggling (dark/light mode)?</div>
+            <div class="qa-a">Described creating a ThemeContext using createContext, wrapping the app in a Provider, and accessing theme state in child components. Understood the purpose of Context API to avoid prop drilling but explanation was verbose and lacked precision on the Provider pattern.
+              <span class="qa-verdict verdict-mid">~ Conceptually correct; implementation explanation lacked clarity</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How did you handle loading, error, and no-results states for search?</div>
+            <div class="qa-a">Correctly described three states: loading (show loader), success (show video list), failure (show error message). Implemented using useState flags.
+              <span class="qa-verdict verdict-good">✓ Correct — three-state pattern applied properly</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How did you handle login and JWT flow?</div>
+            <div class="qa-a">Correctly described the full JWT flow: user submits credentials → backend validates → JWT generated → stored in localStorage via setItem → sent in Authorization header for protected routes → checked on protected route access, redirecting to login if absent.
+              <span class="qa-verdict verdict-good">✓ Correct — JWT flow described accurately</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Jobby App -->
+        <div class="qa-block">
+          <div class="qa-label">Project Deep Dive — Jobby App (Job Listing)</div>
+          <div class="qa-item">
+            <div class="qa-q">How did you build the API request URL for multiple filters (salary, employment type, search)?</div>
+            <div class="qa-a">Described a select dropdown where each option's value is appended to the URL as a query parameter (e.g., <code>/jobs?order=descending</code>). Could not recall or explain how multiple filters are combined into a single query string using URLSearchParams or string concatenation.
+              <span class="qa-verdict verdict-mid">~ Single filter understood; multi-filter URL building not demonstrated</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How did you display similar jobs — same endpoint or separate?</div>
+            <div class="qa-a">Believed the same endpoint was used, filtering the full job list client-side by job ID. Did not demonstrate knowledge of a dedicated similar-jobs API or server-side filtering.
+              <span class="qa-verdict verdict-mid">~ Partial — reasoning was logical but implementation detail unclear</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- NxtTrendz -->
+        <div class="qa-block">
+          <div class="qa-label">Project Deep Dive — NxtTrendz (E-Commerce)</div>
+          <div class="qa-item">
+            <div class="qa-q">Where is the cart state stored and how is it accessible globally?</div>
+            <div class="qa-a">Correctly identified Context API as the mechanism for global cart state, drawing the parallel to user auth state. Explained that the cart context is available to all pages and components.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How did you compute derived values (e.g., cart total, item count) without duplicating state?</div>
+            <div class="qa-a">Confused the question — answered about the React <code>key</code> attribute for list rendering uniqueness rather than derived state computation (e.g., using <code>reduce()</code> on cart items). Did not demonstrate knowledge of useMemo or computed values from state.
+              <span class="qa-verdict verdict-bad">✗ Did not understand derived state — confused with key prop</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Coding / Problem Solving -->
+        <div class="qa-block">
+          <div class="qa-label">Coding — Maximize Performance Score (Medium Problem)</div>
+          <div class="qa-item">
+            <div class="qa-q">Space station signal problem: eliminate weak signals to maximize performance score (min value × length of filtered list).</div>
+            <div class="qa-a">Approached by pattern-matching from the two given examples rather than deriving a general algorithm. Used a <code>set</code> to remove duplicates, iterated to find a "threshold" minimum value, then filtered the array. Most test cases failed. Could not identify the optimal approach (sort and find the peak product across all possible minimums). Understood the performance = min × count formula but could not generalise the threshold selection logic.
+              <span class="qa-verdict verdict-bad">✗ Example-based approach; failed most test cases; could not generalise</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Time and space complexity for your solution?</div>
+            <div class="qa-a">Correctly identified O(n) time (single loop) and O(n) space (extra list + set). Complexity analysis was correct for the code written, even if the code itself was not the optimal solution.
+              <span class="qa-verdict verdict-good">✓ Complexity analysis correct for own solution</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Backend -->
+        <div class="qa-block">
+          <div class="qa-label">Backend — Node.js / Express</div>
+          <div class="qa-item">
+            <div class="qa-q">Build a backend API with a form that collects username, contact details, and feedback, storing it in a database.</div>
+            <div class="qa-a">Understood the task requirement (form → send to backend → store in DB). Could not implement the Express endpoint within the interview time. Spent most of the allocated time on setup/environment and could not produce working code. No backend implementation submitted.
+              <span class="qa-verdict verdict-bad">✗ Could not implement backend API under time pressure</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="round-remarks">
+        <strong>TR-2 Summary:</strong> Projects are functional and show a solid frontend foundation. JWT flow, three-state UI handling, and dynamic routing are understood correctly. Critical gaps: derived state, multi-filter URL construction, independent backend implementation, and problem-solving generalisation beyond example-matching. Score of 6.08/15 is significantly below the 10.5 threshold.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SCORES -->
+  <section class="section">
+    <div class="section-label">Section 05</div>
+    <div class="section-title">Scores &amp; Final Status</div>
+    <div class="score-box">
+      <div class="score-cell">
+        <div class="score-cell-label">TR-1 Score</div>
+        <div class="score-big" style="color:var(--amber);">6.67<span> / 10</span></div>
+        <div style="font-size:11px;color:var(--red);margin-top:4px;">Threshold: 7 / 10 — Not Cleared</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-cell-label">TR-2 Score</div>
+        <div class="score-big" style="color:var(--red);">6.08<span> / 15</span></div>
+        <div style="font-size:11px;color:var(--red);margin-top:4px;">Threshold: 10.5 / 15 — Not Cleared</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OVERALL COMMENTS, GAPS & 1-MONTH PLAN -->
+  <section class="section">
+    <div class="section-label">Section 06</div>
+    <div class="section-title">Overall Comments &amp; 1-Month Improvement Plan</div>
+
+    <div class="overall-card">
+      <div class="overall-summary">
+        Sheik Abdul Rajak has a solid frontend foundation — he has built three meaningful React projects and understands core concepts like JWT authentication, React Router, three-state UI handling, and Context API. However, the depth of understanding is insufficient for interview clearance. His projects relied entirely on pre-built NxtWave backend APIs, leaving a near-zero independent backend skillset. Problem-solving is pattern-matched from examples rather than derived algorithmically, and several React concepts (derived state, hooks like useMemo, multi-filter query building) are either unknown or confused. Both TR-1 (6.67/10) and TR-2 (6.08/15) fell below the respective clearance thresholds.
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-green">Strengths</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">JWT &amp; Auth Flow: </span><span class="bullet-text">Correctly described the full login → token → localStorage → protected route flow without prompting.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Three-State UI: </span><span class="bullet-text">Correctly applied loading / success / failure state patterns for async data fetching.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Context API Concept: </span><span class="bullet-text">Understood the purpose of Context API for global state (cart, theme, user) and can implement it at a basic level.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Dynamic Routing: </span><span class="bullet-text">useParams for dynamic route IDs applied correctly in NxtWatch.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Complexity Awareness: </span><span class="bullet-text">Correctly analysed O(n) time and O(n) space for own code, even if the algorithm was suboptimal.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-red">Critical Gaps</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Backend / Node.js: </span><span class="bullet-text">Cannot build an Express endpoint independently. Zero hands-on backend experience beyond project setup using pre-built APIs.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Derived State: </span><span class="bullet-text">Confused with key props. Does not know how to compute totals, averages, or summaries from state without duplicating state variables.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">React Hooks Depth: </span><span class="bullet-text">useMemo, useCallback, useReducer not demonstrated. Context implementation explanation was imprecise under questioning.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Multi-Filter URL Building: </span><span class="bullet-text">Cannot construct a query string from multiple active filters programmatically (URLSearchParams, filter state objects).</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Problem Solving: </span><span class="bullet-text">Derives solutions by pattern-matching examples rather than algorithmic thinking. Could not generalise the performance-score problem to all inputs.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Communication Under Pressure: </span><span class="bullet-text">Answers became long, circular, and unclear when asked follow-up questions. Needs to practise concise, structured technical explanation.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Month Roadmap -->
+      <div class="overall-block">
+        <div class="overall-block-title title-blue">1-Month Improvement Roadmap</div>
+        <div class="roadmap-grid">
+
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 01</div>
+            <div class="roadmap-week-title">React Depth — Hooks &amp; State</div>
+            <ul class="roadmap-week-items">
+              <li>Re-study useState, useEffect, useContext — understand render cycles</li>
+              <li>Learn useMemo &amp; useCallback — when and why to use them</li>
+              <li>Learn useReducer — implement a cart with reducer pattern</li>
+              <li>Practice: computed/derived values from state (totals, counts using reduce())</li>
+              <li>Practice: multi-filter state object → URL query string using URLSearchParams</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 02</div>
+            <div class="roadmap-week-title">Backend Fundamentals — Node &amp; Express</div>
+            <ul class="roadmap-week-items">
+              <li>Build 5 Express CRUD APIs from scratch (no pre-built backend)</li>
+              <li>Implement GET, POST, PUT, DELETE endpoints with SQLite/MongoDB</li>
+              <li>Write middleware: request logging, auth middleware, error handler</li>
+              <li>Implement JWT auth from scratch: sign, verify, protect routes</li>
+              <li>Build the feedback form API from TR-2 as a practice exercise</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 03</div>
+            <div class="roadmap-week-title">Project Rebuilding &amp; Depth</div>
+            <ul class="roadmap-week-items">
+              <li>Rebuild NxtTrendz with own backend (Express + SQLite)</li>
+              <li>Add server-side filtering for products and sorting by price</li>
+              <li>Implement cart total &amp; item count as derived values (no extra state)</li>
+              <li>Add pagination to product listing API</li>
+              <li>Practise explaining each project in 90 seconds — clear, precise, no filler</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-week">
+            <div class="roadmap-week-label">Week 04</div>
+            <div class="roadmap-week-title">Problem Solving &amp; Mock Interviews</div>
+            <ul class="roadmap-week-items">
+              <li>Solve 15+ LeetCode Easy–Medium: arrays, strings, sorting, two-pointer</li>
+              <li>Practice: always write brute force first, then optimise step by step</li>
+              <li>Solve "maximize score" style greedy problems (sort + iterate)</li>
+              <li>Do 3 mock technical interviews — record and review verbal clarity</li>
+              <li>Practice answering "how did you implement X" in under 60 seconds with precision</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-amber">Communication &amp; Presentation</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Structure Answers: </span><span class="bullet-text">Use the "What → How → Why" format for every technical question. Avoid re-explaining context repeatedly.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Project Pitching: </span><span class="bullet-text">Prepare a 90-second pitch per project covering: problem solved, tech stack, one challenge overcome, one thing you'd do differently. Do not describe UI navigation — describe engineering decisions.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Acknowledge Gaps Directly: </span><span class="bullet-text">When unsure, say "I'm not confident about this — my best guess is X" rather than giving a long circular answer. Interviewers rate honesty over guessing.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Filler Words: </span><span class="bullet-text">"I mean" appears excessively in answers. Practice speaking slowly and pausing instead of filling silence with repetition.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-blue">Re-attempt Readiness</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Target: </span><span class="bullet-text">After completing the 4-week plan, Sheik should be able to build a full-stack feature independently, explain it precisely, and solve LeetCode Easy–Medium problems algorithmically. A re-attempt at that stage is strongly recommended.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Strength to Leverage: </span><span class="bullet-text">His JWT and three-state UI knowledge is already interview-ready — these are genuine strengths to lead with in a re-attempt.</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  Report generated by NxtWave Interview Evaluation System &nbsp;·&nbsp; Cycle 1 &nbsp;·&nbsp; Status: Not Cleared (TR-1 &amp; TR-2)
+</footer>
+
+</body>
+</html>

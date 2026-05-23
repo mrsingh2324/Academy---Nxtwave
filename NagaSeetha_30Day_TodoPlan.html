@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naga Seetha — 30-Day Study Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --bg2: #f2ede4;
+    --ink: #1a1410;
+    --ink-soft: #4a3f35;
+    --ink-mute: #9a8d80;
+    --accent: #c05c2a;
+    --accent2: #e8864d;
+    --gold: #c9962a;
+    --green: #2a7a4a;
+    --green-bg: #e8f5ee;
+    --red: #c0392b;
+    --red-bg: #fdecea;
+    --blue: #1e5a8a;
+    --blue-bg: #e8f1f8;
+    --purple: #6b3fa0;
+    --purple-bg: #f0ebf8;
+    --rule: #e0d8cc;
+    --card: #fff;
+    --w1: #fff8f0;
+    --w2: #f0f8f4;
+    --w3: #f0f4ff;
+    --w4: #fdf5ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: var(--ink);
+    padding: 48px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,150,42,0.2);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(192,92,42,0.15);
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; color: #fff;
+    line-height: 1.1; margin-bottom: 6px;
+  }
+  .hero-name em { font-style: italic; color: var(--accent2); }
+  .hero-sub {
+    color: rgba(255,255,255,0.45);
+    font-size: 13px; font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 3px; }
+  .hero-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: #fff; line-height: 1;
+  }
+  .hero-stat-val span { font-size: 14px; color: rgba(255,255,255,0.4); }
+  .hero-stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: var(--ink);
+    padding: 0 48px 28px;
+  }
+  .progress-track {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: rgba(255,255,255,0.4);
+    margin-top: 6px; text-align: right;
+  }
+
+  /* ── BODY ── */
+  .body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* ── WEEK BLOCK ── */
+  .week {
+    margin-bottom: 48px;
+    animation: fadeUp 0.4s ease both;
+  }
+  .week:nth-child(1) { animation-delay: 0.05s; }
+  .week:nth-child(2) { animation-delay: 0.1s; }
+  .week:nth-child(3) { animation-delay: 0.15s; }
+  .week:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .week-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+  }
+  .week-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px;
+    border: 1px solid currentColor;
+  }
+  .week-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+  }
+  .week-rule { flex: 1; height: 1px; background: var(--rule); }
+  .week-progress-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; padding: 3px 10px;
+    border-radius: 20px; white-space: nowrap;
+  }
+
+  .week-1 .week-num { color: var(--accent); border-color: var(--accent); }
+  .week-1 .week-title { color: var(--accent); }
+  .week-2 .week-num { color: var(--green); border-color: var(--green); }
+  .week-2 .week-title { color: var(--green); }
+  .week-3 .week-num { color: var(--blue); border-color: var(--blue); }
+  .week-3 .week-title { color: var(--blue); }
+  .week-4 .week-num { color: var(--purple); border-color: var(--purple); }
+  .week-4 .week-title { color: var(--purple); }
+
+  .week-1 .week-progress-pill { background: #fff0e8; color: var(--accent); }
+  .week-2 .week-progress-pill { background: var(--green-bg); color: var(--green); }
+  .week-3 .week-progress-pill { background: var(--blue-bg); color: var(--blue); }
+  .week-4 .week-progress-pill { background: var(--purple-bg); color: var(--purple); }
+
+  /* ── DAYS GRID ── */
+  .days-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ── DAY CARD ── */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .day-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transform: translateY(-1px);
+  }
+  .day-card.done-card {
+    border-color: var(--green);
+    background: #fafffe;
+  }
+
+  .day-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-card.done-card .day-header { background: var(--green-bg); border-color: #c0e8d0; }
+
+  .day-header-left { display: flex; align-items: center; gap: 10px; }
+  .day-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+  .day-label {
+    font-weight: 700; font-size: 13px; color: var(--ink);
+  }
+  .day-card.done-card .day-label { color: var(--green); }
+
+  .day-check-all {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-mute);
+    cursor: pointer; padding: 2px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 4px; background: transparent;
+    transition: all 0.15s;
+  }
+  .day-check-all:hover { background: var(--bg2); color: var(--ink); }
+  .day-card.done-card .day-check-all {
+    border-color: var(--green); color: var(--green); background: #e8f5ee;
+  }
+
+  .day-tasks { padding: 12px 16px; display: flex; flex-direction: column; gap: 7px; }
+
+  .task-item {
+    display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+  }
+  .task-item input[type="checkbox"] { display: none; }
+  .task-box {
+    width: 16px; height: 16px; min-width: 16px;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; background: #fff;
+    flex-shrink: 0;
+  }
+  .task-item:hover .task-box { border-color: var(--ink-mute); }
+  .task-item.checked .task-box {
+    background: var(--green); border-color: var(--green);
+  }
+  .task-item.checked .task-box::after {
+    content: '✓'; color: #fff; font-size: 10px; font-weight: 700;
+  }
+  .task-text {
+    font-size: 12.5px; color: var(--ink-soft); line-height: 1.5;
+    transition: color 0.15s;
+  }
+  .task-item.checked .task-text {
+    color: var(--ink-mute);
+    text-decoration: line-through;
+    text-decoration-color: var(--green);
+  }
+
+  .task-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.08em;
+    padding: 1px 6px; border-radius: 3px;
+    margin-right: 4px; vertical-align: middle;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .tag-js  { background: #fff8e0; color: #8a6500; }
+  .tag-css { background: #e8f0ff; color: #2a4a8a; }
+  .tag-react { background: #e8f8ff; color: #0a5a7a; }
+  .tag-node { background: #e8f5ee; color: var(--green); }
+  .tag-mongo { background: #f0ffe8; color: #2a5a00; }
+  .tag-dsa { background: #fff0e8; color: var(--accent); }
+  .tag-mock { background: var(--purple-bg); color: var(--purple); }
+  .tag-lc { background: #fdf5e0; color: #8a5a00; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 28px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-mute);
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 2px;
+  }
+
+  /* ── WEEK SUMMARY ── */
+  .week-goal {
+    background: var(--bg2);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .week-goal strong { color: var(--ink); font-style: normal; }
+
+  .report-footer {
+    text-align: center; padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-mute);
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 32px 24px 28px; }
+    .hero-name { font-size: 26px; }
+    .body { padding: 28px 16px 60px; }
+    .days-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .progress-bar-wrap { padding: 0 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">NxtWave · 30-Day Re-Preparation Plan</div>
+  <div class="hero-name">Naga Seetha Kota — <em>Study Tracker</em></div>
+  <div class="hero-sub">Product Based SDE Role · Cycle 2 · Re-attempt Preparation</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="totalDone">0<span>/120</span></div>
+      <div class="hero-stat-lbl">Tasks Done</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="daysComplete">0<span>/30</span></div>
+      <div class="hero-stat-lbl">Days Complete</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="pctDone">0<span>%</span></div>
+      <div class="hero-stat-lbl">Overall Progress</div>
+    </div>
+  </div>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 120 tasks completed</div>
+</div>
+
+<div class="body">
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#fff8e0;border:1px solid #8a6500;"></div>JavaScript</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8f0ff;border:1px solid #2a4a8a;"></div>HTML/CSS</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8f8ff;border:1px solid #0a5a7a;"></div>React</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8f5ee;border:1px solid #2a7a4a;"></div>Node.js</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f0ffe8;border:1px solid #2a5a00;"></div>MongoDB</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff0e8;border:1px solid #c05c2a;"></div>DSA</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fdf5e0;border:1px solid #8a5a00;"></div>LeetCode</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f0ebf8;border:1px solid #6b3fa0;"></div>Mock</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- WEEK 1 — JavaScript Core + HTML/CSS           -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="week week-1">
+    <div class="week-header">
+      <div class="week-num">Week 01</div>
+      <div class="week-title">JavaScript Core &amp; HTML/CSS Fundamentals</div>
+      <div class="week-rule"></div>
+      <div class="week-progress-pill" id="w1pill">0 / 28</div>
+    </div>
+    <div class="week-goal"><strong>Goal:</strong> Complete JavaScript Essentials course, master var/let/const, closures, hoisting, event loop, and solidify HTML/CSS — semantic tags, box model, z-index, flexbox.</div>
+    <div class="days-grid" id="week1">
+
+      <!-- Day 1 -->
+      <div class="day-card" id="day1">
+        <div class="day-header" onclick="toggleDay(1)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 01 · MON</span>
+            <span class="day-label">JS Essentials — Setup &amp; Scope</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,1)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t1_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Start JavaScript Essentials course — complete Modules 1–2 (variables, data types, operators)</span></label>
+          <label class="task-item" id="t1_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Study <code>var</code> vs <code>let</code> vs <code>const</code> — scope, hoisting, temporal dead zone, re-declaration rules</span></label>
+          <label class="task-item" id="t1_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Write 5 code examples showing scope differences between var/let in loops and blocks</span></label>
+          <label class="task-item" id="t1_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Array problems (Two Sum, Contains Duplicate)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-card" id="day2">
+        <div class="day-header" onclick="toggleDay(2)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 02 · TUE</span>
+            <span class="day-label">Hoisting &amp; Functions</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,2)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t2_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Study hoisting in depth — how var declarations and function declarations are hoisted differently</span></label>
+          <label class="task-item" id="t2_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Complete JS course Module 3 — Functions (declarations, expressions, arrow functions)</span></label>
+          <label class="task-item" id="t2_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Write code examples: function hoisting vs arrow function (not hoisted), default parameters</span></label>
+          <label class="task-item" id="t2_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — String problems (Reverse String, First Unique Character)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card" id="day3">
+        <div class="day-header" onclick="toggleDay(3)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 03 · WED</span>
+            <span class="day-label">Closures &amp; Lexical Scope</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,3)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t3_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Study closures — definition, lexical environment, practical use cases</span></label>
+          <label class="task-item" id="t3_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Implement a counter using closures (no global variable)</span></label>
+          <label class="task-item" id="t3_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Implement a toggle function (true/false) correctly using closures — the TR-2 question you missed</span></label>
+          <label class="task-item" id="t3_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Valid Parentheses, Balanced Brackets</span></label>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card" id="day4">
+        <div class="day-header" onclick="toggleDay(4)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 04 · THU</span>
+            <span class="day-label">Event Loop &amp; Async JS</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,4)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t4_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Study the JavaScript event loop — call stack, task queue, microtask queue</span></label>
+          <label class="task-item" id="t4_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Complete JS course Modules 4–5 — Callbacks, Promises, async/await</span></label>
+          <label class="task-item" id="t4_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Write a fetch() call with async/await and proper try/catch error handling</span></label>
+          <label class="task-item" id="t4_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Maximum Subarray, Best Time to Buy Stock</span></label>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card" id="day5">
+        <div class="day-header" onclick="toggleDay(5)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 05 · FRI</span>
+            <span class="day-label">Arrays, Objects &amp; Destructuring</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,5)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t5_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Study array methods: map, filter, reduce, find, forEach — write examples for each</span></label>
+          <label class="task-item" id="t5_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Study object destructuring, spread operator, and rest parameters</span></label>
+          <label class="task-item" id="t5_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Complete JS course Modules 6–7 — Arrays, Objects, ES6+ features</span></label>
+          <label class="task-item" id="t5_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Move Zeroes, Remove Duplicates from Sorted Array</span></label>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card" id="day6">
+        <div class="day-header" onclick="toggleDay(6)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 06 · SAT</span>
+            <span class="day-label">Semantic HTML &amp; CSS Box Model</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,6)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t6_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>Study all semantic HTML5 tags: header, nav, main, section, article, aside, footer — and when to use each</span></label>
+          <label class="task-item" id="t6_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>Master the CSS box model: content → padding → border → margin — draw it out and code examples</span></label>
+          <label class="task-item" id="t6_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>Study z-index and stacking contexts — when z-index works and when it doesn't</span></label>
+          <label class="task-item" id="t6_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Linked List problems (Reverse Linked List, Merge Two Sorted Lists)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card" id="day7">
+        <div class="day-header" onclick="toggleDay(7)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 07 · SUN</span>
+            <span class="day-label">Flexbox, Grid &amp; JS Review</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,7)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t7_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>Flexbox deep dive — 1D layout, justify-content, align-items, flex-wrap, gap</span></label>
+          <label class="task-item" id="t7_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>CSS Grid intro — grid-template-columns/rows, fr units, grid-area (note: Grid is 2D, Flexbox is 1D)</span></label>
+          <label class="task-item" id="t7_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>Build a responsive 2-column card layout using Flexbox and media queries</span></label>
+          <label class="task-item" id="t7_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-js">JS</span>Week 1 review — re-attempt JS Essentials course quiz/assessment; aim for certification</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- WEEK 2 — React Hooks & State Patterns         -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="week week-2">
+    <div class="week-header">
+      <div class="week-num">Week 02</div>
+      <div class="week-title">React — Hooks, State &amp; Async Patterns</div>
+      <div class="week-rule"></div>
+      <div class="week-progress-pill" id="w2pill">0 / 28</div>
+    </div>
+    <div class="week-goal"><strong>Goal:</strong> Complete React JS course modules on hooks, learn useReducer correctly, build async data-fetching components with proper loading/error states, and practice checkboxes with name attribute grouping.</div>
+    <div class="days-grid" id="week2">
+
+      <!-- Day 8 -->
+      <div class="day-card" id="day8">
+        <div class="day-header" onclick="toggleDay(8)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 08 · MON</span>
+            <span class="day-label">React Fundamentals Review</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,8)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t8_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Start React JS course — complete component architecture and JSX modules</span></label>
+          <label class="task-item" id="t8_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Review: props vs state — write a parent component passing props to 3 different child components</span></label>
+          <label class="task-item" id="t8_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Review React fragments — build a component that returns multiple elements using &lt;&gt;&lt;/&gt;</span></label>
+          <label class="task-item" id="t8_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Stack problems (Min Stack, Valid Parentheses revisited)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 9 -->
+      <div class="day-card" id="day9">
+        <div class="day-header" onclick="toggleDay(9)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 09 · TUE</span>
+            <span class="day-label">useState &amp; useEffect</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,9)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t9_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Complete React course — useState module: state updates, functional updates, batching</span></label>
+          <label class="task-item" id="t9_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Study useEffect — dependency array, cleanup function, when to use [] vs [dep]</span></label>
+          <label class="task-item" id="t9_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Build a component that fetches user data from a public API (e.g. jsonplaceholder.typicode.com) using useEffect</span></label>
+          <label class="task-item" id="t9_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — Climbing Stairs, House Robber (intro to DP pattern)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 10 -->
+      <div class="day-card" id="day10">
+        <div class="day-header" onclick="toggleDay(10)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 10 · WED</span>
+            <span class="day-label">Loading / Error / Success States</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,10)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t10_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Implement the 3-state pattern in React: isLoading, isError, data — for a search component</span></label>
+          <label class="task-item" id="t10_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Practice fetching from 3 endpoints simultaneously using Promise.all inside useEffect</span></label>
+          <label class="task-item" id="t10_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Build a user dashboard component: show profile + orders + addresses with one loading spinner for all 3</span></label>
+          <label class="task-item" id="t10_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — sliding window: Maximum Average Subarray, Minimum Size Subarray</span></label>
+        </div>
+      </div>
+
+      <!-- Day 11 -->
+      <div class="day-card" id="day11">
+        <div class="day-header" onclick="toggleDay(11)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 11 · THU</span>
+            <span class="day-label">useReducer — The Right Way</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,11)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t11_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Study useReducer — state + dispatch + action pattern (NOT routing — this was your TR-2 mistake)</span></label>
+          <label class="task-item" id="t11_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Build a shopping cart using useReducer: actions — ADD_ITEM, REMOVE_ITEM, CLEAR_CART</span></label>
+          <label class="task-item" id="t11_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Understand when useReducer is better than useState (complex state transitions, multiple sub-values)</span></label>
+          <label class="task-item" id="t11_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Easy — two-pointer: Remove Nth Node, 3Sum closest</span></label>
+        </div>
+      </div>
+
+      <!-- Day 12 -->
+      <div class="day-card" id="day12">
+        <div class="day-header" onclick="toggleDay(12)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 12 · FRI</span>
+            <span class="day-label">Forms, Checkboxes &amp; Controlled Inputs</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,12)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t12_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Study controlled components — input, select, textarea with useState</span></label>
+          <label class="task-item" id="t12_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-css">CSS</span>Build a skills form: multiple checkboxes with same <code>name</code> attribute all updating a single state array</span></label>
+          <label class="task-item" id="t12_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Implement form validation with error messages shown/hidden based on state</span></label>
+          <label class="task-item" id="t12_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Subarray Sum Equals K, Longest Substring Without Repeating Characters</span></label>
+        </div>
+      </div>
+
+      <!-- Day 13 -->
+      <div class="day-card" id="day13">
+        <div class="day-header" onclick="toggleDay(13)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 13 · SAT</span>
+            <span class="day-label">Context API &amp; useContext</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,13)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t13_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Build a theme context: createContext → Provider → useContext in 3 nested components</span></label>
+          <label class="task-item" id="t13_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Combine Context API + useReducer for global cart state (like your Fintra project, but from scratch)</span></label>
+          <label class="task-item" id="t13_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Study useMemo and useCallback — what problem they solve, when to use them</span></label>
+          <label class="task-item" id="t13_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Group Anagrams, Top K Frequent Elements</span></label>
+        </div>
+      </div>
+
+      <!-- Day 14 -->
+      <div class="day-card" id="day14">
+        <div class="day-header" onclick="toggleDay(14)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 14 · SUN</span>
+            <span class="day-label">React Review &amp; Mini Project</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,14)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t14_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Build a complete mini expense tracker: add expenses (form), list them, total computed, delete — using useReducer + Context</span></label>
+          <label class="task-item" id="t14_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Add loading + error states to at least one async operation in the mini project</span></label>
+          <label class="task-item" id="t14_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>React JS course assessment — aim for certification or high score</span></label>
+          <label class="task-item" id="t14_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Construct K Palindrome Strings (the TR-1 problem) — understand the optimal approach</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- WEEK 3 — Node.js, Express & MongoDB           -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="week week-3">
+    <div class="week-header">
+      <div class="week-num">Week 03</div>
+      <div class="week-title">Node.js, Express &amp; MongoDB</div>
+      <div class="week-rule"></div>
+      <div class="week-progress-pill" id="w3pill">0 / 28</div>
+    </div>
+    <div class="week-goal"><strong>Goal:</strong> Build Express CRUD APIs independently from scratch, write custom middleware, fix CORS correctly, master MongoDB operators ($all, $in, $match, $lookup, aggregation), and understand API versioning.</div>
+    <div class="days-grid" id="week3">
+
+      <!-- Day 15 -->
+      <div class="day-card" id="day15">
+        <div class="day-header" onclick="toggleDay(15)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 15 · MON</span>
+            <span class="day-label">Node.js Fundamentals</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,15)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t15_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Start Node JS course — complete Modules 1–2: Node architecture, event loop, require(), modules</span></label>
+          <label class="task-item" id="t15_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Build your first Express app from scratch — GET /hello returning "Hello World" (the TR-2 question you couldn't do)</span></label>
+          <label class="task-item" id="t15_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Study the difference between require() (CommonJS) and import (ES6) — when to use each</span></label>
+          <label class="task-item" id="t15_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Binary Tree Level Order Traversal, Maximum Depth of Binary Tree</span></label>
+        </div>
+      </div>
+
+      <!-- Day 16 -->
+      <div class="day-card" id="day16">
+        <div class="day-header" onclick="toggleDay(16)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 16 · TUE</span>
+            <span class="day-label">Express CRUD API — Part 1</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,16)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t16_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Build a full CRUD API for a "tasks" resource: GET /tasks, POST /tasks, PUT /tasks/:id, DELETE /tasks/:id</span></label>
+          <label class="task-item" id="t16_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Use express.json() middleware and test all endpoints using Postman or Thunder Client</span></label>
+          <label class="task-item" id="t16_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Add input validation — return 400 with error message if required fields are missing</span></label>
+          <label class="task-item" id="t16_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Validate Binary Search Tree, Lowest Common Ancestor</span></label>
+        </div>
+      </div>
+
+      <!-- Day 17 -->
+      <div class="day-card" id="day17">
+        <div class="day-header" onclick="toggleDay(17)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 17 · WED</span>
+            <span class="day-label">Middleware Chaining</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,17)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t17_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Study middleware chaining — how next() passes control from one middleware to the next</span></label>
+          <label class="task-item" id="t17_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Write 3 custom middlewares: request logger, auth guard (check token header), error handler</span></label>
+          <label class="task-item" id="t17_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Add the auth guard middleware to protect your tasks API — return 401 if no token provided</span></label>
+          <label class="task-item" id="t17_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Number of Islands, Clone Graph (BFS/DFS)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 18 -->
+      <div class="day-card" id="day18">
+        <div class="day-header" onclick="toggleDay(18)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 18 · THU</span>
+            <span class="day-label">CORS &amp; JWT Auth</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,18)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t18_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Study CORS — why it occurs between React (3000) and Express (5000); install and configure the <code>cors</code> npm package</span></label>
+          <label class="task-item" id="t18_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Add CORS to your tasks API and test it from a React frontend running on a different port</span></label>
+          <label class="task-item" id="t18_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Study JWT auth flow — sign token on login, verify on protected routes, understand stateless sessions</span></label>
+          <label class="task-item" id="t18_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Course Schedule (cycle detection), Find the Town Judge</span></label>
+        </div>
+      </div>
+
+      <!-- Day 19 -->
+      <div class="day-card" id="day19">
+        <div class="day-header" onclick="toggleDay(19)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 19 · FRI</span>
+            <span class="day-label">MongoDB — Queries &amp; Operators</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,19)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t19_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mongo">MongoDB</span>Study MongoDB query operators: $all, $in, $nin, $eq, $gt, $lt — write a query for each</span></label>
+          <label class="task-item" id="t19_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mongo">MongoDB</span>Write the TR-2 query: find posts where tags array contains both "tech" and "JavaScript" using $all</span></label>
+          <label class="task-item" id="t19_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mongo">MongoDB</span>Study $match, $group, $sort, $project in the aggregation pipeline — write a pipeline that groups posts by category</span></label>
+          <label class="task-item" id="t19_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Longest Palindromic Substring, String to Integer (atoi)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 20 -->
+      <div class="day-card" id="day20">
+        <div class="day-header" onclick="toggleDay(20)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 20 · SAT</span>
+            <span class="day-label">MongoDB — Joins &amp; API Versioning</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,20)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t20_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mongo">MongoDB</span>Study $lookup (MongoDB join) — write a pipeline joining users with their orders</span></label>
+          <label class="task-item" id="t20_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mongo">MongoDB</span>Study indexing in MongoDB — createIndex(), compound indexes, when to use them</span></label>
+          <label class="task-item" id="t20_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Study API versioning strategies — URL versioning (/v1/, /v2/) and why backward compatibility matters</span></label>
+          <label class="task-item" id="t20_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Jump Game, Jump Game II</span></label>
+        </div>
+      </div>
+
+      <!-- Day 21 -->
+      <div class="day-card" id="day21">
+        <div class="day-header" onclick="toggleDay(21)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 21 · SUN</span>
+            <span class="day-label">Backend Full Build &amp; Node Review</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,21)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t21_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Build a complete REST API for a to-do app: auth (JWT), CRUD tasks, MongoDB storage — from scratch, no copying</span></label>
+          <label class="task-item" id="t21_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mongo">MongoDB</span>Add MongoDB $lookup to join users with their tasks in a single API response</span></label>
+          <label class="task-item" id="t21_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Node JS course assessment — complete and aim for certification</span></label>
+          <label class="task-item" id="t21_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium — Rotting Oranges, Pacific Atlantic Water Flow (BFS)</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- WEEK 4 — DSA, Mock Interviews, Re-attempt     -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="week week-4">
+    <div class="week-header">
+      <div class="week-num">Week 04</div>
+      <div class="week-title">DSA Intensive &amp; Mock Interviews</div>
+      <div class="week-rule"></div>
+      <div class="week-progress-pill" id="w4pill">0 / 36</div>
+    </div>
+    <div class="week-goal"><strong>Goal:</strong> Complete Phase 1 DSA, solve daily LeetCode (string manipulation, sliding window, trees, graphs), learn XOR bitwise trick, and run 3 full timed mock interviews.</div>
+    <div class="days-grid" id="week4">
+
+      <!-- Day 22 -->
+      <div class="day-card" id="day22">
+        <div class="day-header" onclick="toggleDay(22)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 22 · MON</span>
+            <span class="day-label">Bitwise Operations &amp; XOR</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,22)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t22_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Study XOR properties: a^a=0, a^0=a — understand why XOR cancels duplicates</span></label>
+          <label class="task-item" id="t22_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Implement: add two numbers without + sign using XOR and carry (the TR-1 rapid fire question)</span></label>
+          <label class="task-item" id="t22_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Implement: find single non-duplicate element in O(1) space using XOR</span></label>
+          <label class="task-item" id="t22_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve LeetCode: Single Number, Missing Number, XOR Queries of a Subarray</span></label>
+          <label class="task-item" id="t22_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Phase 1 DSA course — complete current section (you're at 47.7%; push to 60%+)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 23 -->
+      <div class="day-card" id="day23">
+        <div class="day-header" onclick="toggleDay(23)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 23 · TUE</span>
+            <span class="day-label">Sliding Window Mastery</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,23)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t23_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Study sliding window pattern: fixed window and variable window techniques</span></label>
+          <label class="task-item" id="t23_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve: Maximum Sum Subarray of Size K, Longest Substring Without Repeating Characters</span></label>
+          <label class="task-item" id="t23_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve: Minimum Window Substring, Permutation in String</span></label>
+          <label class="task-item" id="t23_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Phase 1 DSA course — strings and arrays section (push to 70%+)</span></label>
+          <label class="task-item" id="t23_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Timed practice: set a 20-min timer and solve one Medium problem — no hints, no looking up</span></label>
+        </div>
+      </div>
+
+      <!-- Day 24 -->
+      <div class="day-card" id="day24">
+        <div class="day-header" onclick="toggleDay(24)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 24 · WED</span>
+            <span class="day-label">String Manipulation Deep Dive</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,24)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t24_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Study frequency counting with hashmaps for string problems — character frequency, anagram detection</span></label>
+          <label class="task-item" id="t24_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve: Construct K Palindrome Strings (optimal: count characters with odd frequency, compare to k)</span></label>
+          <label class="task-item" id="t24_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve: Valid Anagram, Group Anagrams, Longest Palindrome</span></label>
+          <label class="task-item" id="t24_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Phase 1 DSA course — hashmaps and strings section</span></label>
+          <label class="task-item" id="t24_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Timed rapid fire practice: set 3-min timer, answer DSA theory questions aloud (balanced parentheses, XOR trick, sliding window)</span></label>
+        </div>
+      </div>
+
+      <!-- Day 25 -->
+      <div class="day-card" id="day25">
+        <div class="day-header" onclick="toggleDay(25)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 25 · THU</span>
+            <span class="day-label">Trees — BFS, DFS &amp; Traversals</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,25)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t25_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Revise BFS and DFS on trees — implement both iteratively and recursively</span></label>
+          <label class="task-item" id="t25_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve: Deepest Leaves Sum (your TR-1 accepted solution — revisit and explain clearly)</span></label>
+          <label class="task-item" id="t25_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve: Binary Tree Level Order Traversal, Symmetric Tree, Path Sum</span></label>
+          <label class="task-item" id="t25_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Phase 1 DSA course — trees section (push to 85%+)</span></label>
+          <label class="task-item" id="t25_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Practice explaining time/space complexity for every problem you solved today — out loud, confidently</span></label>
+        </div>
+      </div>
+
+      <!-- Day 26 -->
+      <div class="day-card" id="day26">
+        <div class="day-header" onclick="toggleDay(26)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 26 · FRI</span>
+            <span class="day-label">Mock Interview 1 — Full DSA Round</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,26)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t26_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Run a full 60-min mock interview: 2 rapid fire questions (5 min each) + 1 coding problem (20 min) + 1 coding problem (30 min)</span></label>
+          <label class="task-item" id="t26_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Use these rapid fire questions: balanced parentheses, XOR bitwise addition — aim for sub-90-second answers</span></label>
+          <label class="task-item" id="t26_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Code 1 easy + 1 medium problem under timer — no looking up syntax</span></label>
+          <label class="task-item" id="t26_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Phase 1 DSA course — complete remaining sections, push to 95%+</span></label>
+          <label class="task-item" id="t26_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Write down 3 things that went wrong in Mock 1 — fix them before Mock 2</span></label>
+        </div>
+      </div>
+
+      <!-- Day 27 -->
+      <div class="day-card" id="day27">
+        <div class="day-header" onclick="toggleDay(27)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 27 · SAT</span>
+            <span class="day-label">Mock Interview 2 — Full Stack Round</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,27)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t27_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Run a full 60-min TR-2 style mock: HTML/CSS questions, JS fundamentals, React hooks, Node/Express, MongoDB</span></label>
+          <label class="task-item" id="t27_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Practice explaining useReducer correctly (not routing), closures, var/let/const — in under 45 seconds each</span></label>
+          <label class="task-item" id="t27_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Practice writing a MongoDB $all query and a basic Express endpoint from memory under 5 minutes</span></label>
+          <label class="task-item" id="t27_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Phase 1 DSA course — final assessment / certification attempt</span></label>
+          <label class="task-item" id="t27_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Review all wrong answers — update your notes with correct explanations</span></label>
+        </div>
+      </div>
+
+      <!-- Day 28 -->
+      <div class="day-card" id="day28">
+        <div class="day-header" onclick="toggleDay(28)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 28 · SUN</span>
+            <span class="day-label">Project Polish &amp; Portfolio Review</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,28)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t28_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Fintra project: add proper error handling for all API calls — show error states in the UI</span></label>
+          <label class="task-item" id="t28_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Prepare a 90-second intro pitch covering: name, projects (Fintra + ML + meeting summariser), AWS cert, what you're looking for</span></label>
+          <label class="task-item" id="t28_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Document your Fintra project architecture: component tree, API routes, DB schema — ready to whiteboard it</span></label>
+          <label class="task-item" id="t28_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 3 mixed LeetCode problems (1 easy, 1 medium, 1 medium) — no time limit, focus on clean code</span></label>
+          <label class="task-item" id="t28_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Mock Interview 3: full end-to-end practice with a peer or record yourself — 90 mins total</span></label>
+        </div>
+      </div>
+
+      <!-- Day 29 -->
+      <div class="day-card" id="day29">
+        <div class="day-header" onclick="toggleDay(29)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 29 · MON</span>
+            <span class="day-label">Full Stack Integration Build</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,29)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t29_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Build a mini full-stack feature from scratch: React frontend + Express backend + MongoDB — expense tracker or notes app</span></label>
+          <label class="task-item" id="t29_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-react">React</span>Frontend must use: useReducer for state, useEffect for fetching, loading + error states, controlled form with validation</span></label>
+          <label class="task-item" id="t29_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-node">Node</span>Backend must use: JWT auth, custom middleware, MongoDB $match or $lookup in at least one route</span></label>
+          <label class="task-item" id="t29_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-lc">LC</span>Solve 2 LeetCode Medium of your weakest area (review your notes)</span></label>
+          <label class="task-item" id="t29_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Explain your build to yourself as if an interviewer asked — time yourself, aim for clear 2-min overview</span></label>
+        </div>
+      </div>
+
+      <!-- Day 30 -->
+      <div class="day-card" id="day30">
+        <div class="day-header" onclick="toggleDay(30)">
+          <div class="day-header-left">
+            <span class="day-num">DAY 30 · TUE</span>
+            <span class="day-label">Final Review &amp; Re-attempt Ready</span>
+          </div>
+          <button class="day-check-all" onclick="checkAllDay(event,30)">Done</button>
+        </div>
+        <div class="day-tasks">
+          <label class="task-item" id="t30_1"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Go through every ✗ verdict from your TR-1 and TR-2 reports — answer each one aloud correctly today</span></label>
+          <label class="task-item" id="t30_2"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-dsa">DSA</span>Solve the 5 problems that took you the longest this month — clean solutions, explain complexity out loud</span></label>
+          <label class="task-item" id="t30_3"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Confidence check: can you write a GET/POST Express endpoint from scratch in under 3 minutes? Do it now.</span></label>
+          <label class="task-item" id="t30_4"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>Confidence check: can you write a MongoDB $all query from memory? Write it now without googling.</span></label>
+          <label class="task-item" id="t30_5"><input type="checkbox"><div class="task-box"></div><span class="task-text"><span class="task-tag tag-mock">Mock</span>You're ready. Schedule your re-attempt. Your project portfolio, AWS cert, and core CS depth are genuine strengths — go in confident.</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="report-footer">
+  NxtWave · Naga Seetha Kota · 30-Day Re-Preparation Tracker · Cycle 2
+</footer>
+
+<script>
+// ── Storage key ──
+const KEY = 'nagaseetha_todo_v1';
+
+// ── Load state ──
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function saveState(state) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+}
+
+let state = loadState();
+
+// ── Task counts per day ──
+const dayCounts = {
+  1:4,2:4,3:4,4:4,5:4,6:4,7:4,
+  8:4,9:4,10:4,11:4,12:4,13:4,14:4,
+  15:4,16:4,17:4,18:4,19:4,20:4,21:4,
+  22:5,23:5,24:5,25:5,26:5,27:5,28:5,29:5,30:5
+};
+
+// ── Week pill counts ──
+const weekDays = {
+  w1pill: [1,2,3,4,5,6,7],
+  w2pill: [8,9,10,11,12,13,14],
+  w3pill: [15,16,17,18,19,20,21],
+  w4pill: [22,23,24,25,26,27,28,29,30]
+};
+
+function totalTasksForWeek(days) {
+  return days.reduce((s,d) => s + (dayCounts[d]||0), 0);
+}
+function doneTasksForDay(day) {
+  let count = 0;
+  const n = dayCounts[day] || 0;
+  for (let i = 1; i <= n; i++) {
+    if (state[`t${day}_${i}`]) count++;
+  }
+  return count;
+}
+
+// ── Render all ──
+function render() {
+  let totalDone = 0, totalTasks = 0, daysComplete = 0;
+
+  Object.entries(dayCounts).forEach(([day, n]) => {
+    day = parseInt(day);
+    let dayDone = 0;
+    for (let i = 1; i <= n; i++) {
+      const id = `t${day}_${i}`;
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const checked = !!state[id];
+      if (checked) { el.classList.add('checked'); dayDone++; }
+      else { el.classList.remove('checked'); }
+    }
+    totalDone += dayDone;
+    totalTasks += n;
+    const card = document.getElementById(`day${day}`);
+    if (card) {
+      if (dayDone === n && n > 0) { card.classList.add('done-card'); daysComplete++; }
+      else { card.classList.remove('done-card'); }
+    }
+  });
+
+  // Update week pills
+  Object.entries(weekDays).forEach(([pillId, days]) => {
+    const pill = document.getElementById(pillId);
+    if (!pill) return;
+    const done = days.reduce((s,d) => s + doneTasksForDay(d), 0);
+    const total = totalTasksForWeek(days);
+    pill.textContent = `${done} / ${total}`;
+  });
+
+  // Update header stats
+  document.getElementById('totalDone').innerHTML = `${totalDone}<span>/${totalTasks}</span>`;
+  document.getElementById('daysComplete').innerHTML = `${daysComplete}<span>/30</span>`;
+  const pct = totalTasks > 0 ? Math.round(totalDone / totalTasks * 100) : 0;
+  document.getElementById('pctDone').innerHTML = `${pct}<span>%</span>`;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${totalDone} of ${totalTasks} tasks completed`;
+}
+
+// ── Toggle a single task ──
+document.addEventListener('click', function(e) {
+  const label = e.target.closest('.task-item');
+  if (!label) return;
+  const id = label.id;
+  if (!id || !id.startsWith('t')) return;
+  state[id] = !state[id];
+  saveState(state);
+  render();
+});
+
+// ── Check all for a day ──
+function checkAllDay(e, day) {
+  e.stopPropagation();
+  const n = dayCounts[day] || 0;
+  const allDone = Array.from({length:n},(_,i)=>state[`t${day}_${i+1}`]).every(Boolean);
+  for (let i = 1; i <= n; i++) { state[`t${day}_${i}`] = !allDone; }
+  saveState(state);
+  render();
+}
+
+// ── Toggle day (no-op for now, kept for click handler) ──
+function toggleDay(day) {}
+
+render();
+</script>
+</body>
+</html>

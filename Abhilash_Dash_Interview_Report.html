@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhilash Dash — Interview Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --ink-soft: #3d4f5e;
+    --ink-mute: #8a9baa;
+    --bg: #f4f1eb;
+    --bg-card: #faf8f4;
+    --blue-deep: #1a3a52;
+    --blue-mid: #2e6da4;
+    --blue-light: #d6e9f7;
+    --green: #1a5c3a;
+    --green-bg: #e6f4ed;
+    --amber: #7a4f10;
+    --amber-bg: #fef3d8;
+    --red: #8b1c1c;
+    --red-bg: #fde8e8;
+    --accent: #c8873f;
+    --rule: #d8d0c4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .report-header {
+    background: var(--blue-deep);
+    padding: 56px 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.07);
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .header-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .report-body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.08s; }
+  .section:nth-child(3) { animation-delay: 0.11s; }
+  .section:nth-child(4) { animation-delay: 0.14s; }
+  .section:nth-child(5) { animation-delay: 0.17s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--blue-deep);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  /* Info grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .info-cell { background: var(--bg-card); padding: 14px 20px; }
+  .info-cell.full { grid-column: 1 / -1; }
+  .info-key {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 3px;
+  }
+  .info-val { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-red   { background: var(--red-bg);   color: var(--red); }
+
+  /* Stars */
+  .stars { display: inline-flex; gap: 3px; font-size: 15px; }
+  .star-fill { color: #c8a030; }
+  .star-empty { color: #d8d0c4; }
+
+  /* Round card */
+  .round-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .round-card:last-child { margin-bottom: 0; }
+  .round-header {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .round-header-left { display: flex; align-items: center; gap: 14px; }
+  .round-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .round-icon-amber { background: var(--amber-bg); }
+  .round-icon-red   { background: var(--red-bg); }
+  .round-icon-green { background: var(--green-bg); }
+  .round-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; color: var(--blue-deep);
+  }
+  .round-meta { font-size: 12px; color: var(--ink-mute); margin-top: 1px; }
+  .round-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+
+  .qa-block {}
+  .qa-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .qa-item { margin-bottom: 14px; }
+  .qa-item:last-child { margin-bottom: 0; }
+  .qa-q {
+    font-size: 13px; font-weight: 600;
+    color: var(--blue-deep); margin-bottom: 5px;
+  }
+  .qa-a {
+    font-size: 13px; color: var(--ink-soft);
+    line-height: 1.7;
+    padding-left: 14px;
+    border-left: 2px solid var(--rule);
+  }
+  .qa-verdict {
+    display: inline-block; margin-top: 6px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; padding: 2px 8px; border-radius: 4px;
+  }
+  .verdict-good { background: var(--green-bg); color: var(--green); }
+  .verdict-mid  { background: var(--amber-bg); color: var(--amber); }
+  .verdict-bad  { background: var(--red-bg);   color: var(--red); }
+
+  .rating-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 8px; flex-wrap: wrap;
+  }
+  .rating-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-mute);
+    min-width: 140px;
+  }
+  .rating-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--accent);
+  }
+
+  .divider { height: 1px; background: var(--rule); }
+
+  .round-remarks {
+    padding: 16px 24px;
+    background: #f0ede6;
+    border-top: 1px solid var(--rule);
+    font-size: 13px; color: var(--ink-soft);
+    font-style: italic;
+  }
+  .round-remarks strong { color: var(--ink); font-style: normal; }
+
+  /* Score box */
+  .score-box {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 16px;
+  }
+  .score-cell {
+    background: var(--bg-card); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 18px 22px; text-align: center;
+  }
+  .score-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-mute); margin-bottom: 8px;
+  }
+  .score-big { font-family: 'DM Serif Display', serif; font-size: 36px; line-height: 1; }
+  .score-big span { font-size: 16px; color: var(--ink-mute); }
+
+  /* Overall card */
+  .overall-card {
+    background: var(--bg-card); border: 1px solid var(--rule);
+    border-radius: 10px; overflow: hidden;
+  }
+  .overall-summary {
+    padding: 24px 28px; border-bottom: 1px solid var(--rule);
+    font-size: 14px; color: var(--ink-soft); line-height: 1.8;
+  }
+  .overall-block {
+    padding: 20px 28px; border-bottom: 1px solid var(--rule);
+  }
+  .overall-block:last-child { border-bottom: none; }
+  .overall-block-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .title-green { color: var(--green); }
+  .title-red   { color: var(--red); }
+  .title-blue  { color: var(--blue-mid); }
+
+  .bullet-list { display: flex; flex-direction: column; gap: 10px; }
+  .bullet-item { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; }
+  .bullet-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .bdot-green { background: var(--green); }
+  .bdot-red   { background: var(--red); }
+  .bdot-blue  { background: var(--blue-mid); }
+  .bullet-label { font-weight: 700; color: var(--ink); }
+  .bullet-text  { color: var(--ink-soft); }
+
+  .report-footer {
+    text-align: center; padding: 24px;
+    font-size: 11px; color: var(--ink-mute);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em; border-top: 1px solid var(--rule);
+  }
+
+  code {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    background: #e8e4dc; padding: 1px 5px; border-radius: 3px;
+  }
+
+  /* Journey */
+  .journey { display: flex; flex-direction: column; gap: 0; }
+  .journey-row {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 0; position: relative;
+  }
+  .journey-row:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 173px; top: 34px; bottom: -10px;
+    width: 1px; background: var(--rule);
+  }
+  .journey-stage {
+    padding: 16px 20px 16px 0;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .journey-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: #e09a2b; }
+  .dot-red   { background: #c0392b; }
+  .journey-stage-name {
+    font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .journey-content { padding: 12px 0 16px 20px; border-left: 1px solid var(--rule); }
+  .journey-result { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .journey-detail { font-size: 13px; color: var(--ink-soft); }
+
+  @media (max-width: 600px) {
+    .report-header { padding: 36px 24px 32px; }
+    .header-title { font-size: 28px; }
+    .info-grid, .score-box { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="header-eyebrow">NxtWave · Technical Interview Assessment</div>
+  <div class="header-title">Abhilash Dash</div>
+  <div class="header-sub">Candidate Interview Evaluation Report &nbsp;·&nbsp; Product Based SDE Role</div>
+</header>
+
+<main class="report-body">
+
+  <!-- 1. CANDIDATE INFORMATION -->
+  <section class="section">
+    <div class="section-label">Section 01</div>
+    <div class="section-title">Candidate Information</div>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-key">Candidate Name</div>
+        <div class="info-val">Abhilash Dash</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Candidate ID</div>
+        <div class="info-val" style="font-family:'DM Mono',monospace;font-size:12px;">a0b2137a-f184-40c7-97d1-fd840b884114</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Year of Graduation</div>
+        <div class="info-val">2026</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Offline Test Date</div>
+        <div class="info-val">February 8, 2026 · Cycle 1</div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Communication</div>
+        <div class="info-val">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="stars">
+              <span class="star-fill">★</span><span class="star-fill">★</span><span class="star-fill">★</span><span class="star-fill">★</span><span class="star-empty">★</span>
+            </div>
+            <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);">4 / 5</span>
+            <span style="font-size:13px;color:var(--ink-soft);font-style:italic;">Good communicator — expressed thoughts clearly and was honest about his DSA limitations throughout the interview.</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Final Status</div>
+        <div class="info-val"><span class="badge badge-amber">Low Hire</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PLACEMENT JOURNEY -->
+  <section class="section">
+    <div class="section-label">Section 02</div>
+    <div class="section-title">Placement Journey Overview</div>
+    <div class="journey">
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-green"></div>
+          <div class="journey-stage-name">Offline Assessment</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--green);">Cleared</div>
+          <div class="journey-detail">February 8, 2026 · Cycle 1</div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-amber"></div>
+          <div class="journey-stage-name">TR-1</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--amber);">Low Hire</div>
+          <div class="journey-detail">February 12, 2026 · Interviewer: Mostafijur Rahaman · Score: 20 / 100 · Very limited DSA exposure; needs to build problem-solving skills from scratch.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TR-1 -->
+  <section class="section">
+    <div class="section-label">Section 03</div>
+    <div class="section-title">Technical Round 1 (TR-1)</div>
+
+    <div class="round-card" style="margin-bottom:16px;">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">⚡</div>
+          <div>
+            <div class="round-name">TR-1 — DSA &amp; Problem Solving</div>
+            <div class="round-meta">
+              Interviewer: Mostafijur Rahaman &nbsp;·&nbsp; February 12, 2026, 10:30 AM &nbsp;·&nbsp;
+              <a href="https://drive.google.com/file/d/1rf_4O9jkhOiLsJ2D7OS6dPluqjbfTxkF/view?usp=sharing" target="_blank" style="color:var(--blue-mid);text-decoration:none;border-bottom:1px solid var(--blue-light);">Recording ↗</a>
+              &nbsp;·&nbsp; Result: <span style="color:var(--amber);font-weight:600;">Low Hire</span>
+            </div>
+          </div>
+        </div>
+        <span class="badge badge-amber">Low Hire</span>
+      </div>
+    </div>
+
+    <!-- Rapid Fire -->
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;margin-top:24px;">Rapid Fire Questions</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-green">⚡</div>
+          <div><div class="round-name">Rapid Fire — Q1: Two Sum</div></div>
+        </div>
+        <span class="badge badge-green">5 / 5</span>
+      </div>
+      <div class="round-body">
+        <div class="qa-item">
+          <div class="qa-q">Given an array of integers and a target sum, find which two integers add up to the target. What is the optimal time and space complexity?</div>
+          <div class="qa-a">Described the two-pointer approach correctly for a sorted array — one pointer at the front, one at the back, moving towards the middle. For an unsorted array, acknowledged sorting first is needed. Gave time complexity as O(N) and space as O(1).
+            <span class="qa-verdict verdict-good">✓ Optimal approach given</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="round-card" style="margin-bottom:0;">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">⚡</div>
+          <div><div class="round-name">Rapid Fire — Q2: Single Non-Duplicate Element</div></div>
+        </div>
+        <span class="badge badge-amber">2 / 5</span>
+      </div>
+      <div class="round-body">
+        <div class="qa-item">
+          <div class="qa-q">Given an array where every integer appears twice except one, find the singly occurring element in O(N) time and O(1) space.</div>
+          <div class="qa-a">Proposed a frequency map (dictionary) approach — store each value and its count, then iterate to find the key with count 1. When told this uses extra space and does not meet O(1) space, could not come up with the XOR-based optimal solution.
+            <span class="qa-verdict verdict-mid">~ Hashmap approach given; XOR trick for O(1) space not known</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coding Problems -->
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;margin-top:28px;">Coding Problems</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-red">🔴</div>
+          <div>
+            <div class="round-name">Problem 1 — XOR Queries of a Subarray</div>
+            <div class="round-meta"><a href="https://leetcode.com/problems/xor-queries-of-a-subarray/description/" target="_blank" style="color:var(--blue-mid);text-decoration:none;border-bottom:1px solid var(--blue-light);">View on LeetCode ↗</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="round-body">
+        <div class="qa-block">
+          <div class="qa-label">Question</div>
+          <div class="qa-item">
+            <div class="qa-a" style="border-left:none;padding-left:0;">Given an array <code>arr</code> and a list of queries where each query <code>[L, R]</code> asks for the XOR of all elements in <code>arr[L..R]</code>, return an array of all query results.</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">Problem Solving</div>
+          <div class="qa-item">
+            <div class="qa-a">Only described a brute-force approach: iterate through each query, form the subarray, and XOR all elements — O(N·Q) or O(N³) per candidate's estimate. Understood that a prefix XOR could exist when prompted but could not independently arrive at the optimisation.
+              <span class="qa-verdict verdict-bad">✗ Brute force only; prefix XOR not known independently</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label">Problem Solving</span>
+              <div class="stars"><span class="star-fill">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span></div>
+              <span class="rating-score">1 / 5</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">Code Implementation</div>
+          <div class="qa-item">
+            <div class="qa-a">Did not implement a solution. Acknowledged he was unfamiliar with prefix array optimisations beyond prefix sums and gave up on coding this problem.
+              <span class="qa-verdict verdict-bad">✗ No code submitted</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label">Code Implementation</span>
+              <div class="stars"><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span></div>
+              <span class="rating-score">0 / 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">⚡</div>
+          <div>
+            <div class="round-name">Problem 2 — First Unique Character in a String</div>
+            <div class="round-meta"><a href="https://leetcode.com/problems/first-unique-character-in-a-string/description/" target="_blank" style="color:var(--blue-mid);text-decoration:none;border-bottom:1px solid var(--blue-light);">View on LeetCode ↗</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="round-body">
+        <div class="qa-block">
+          <div class="qa-label">Question</div>
+          <div class="qa-item">
+            <div class="qa-a" style="border-left:none;padding-left:0;">Given a string <code>s</code>, find the first non-repeating character and return its index. If none exists, return <code>-1</code>.</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">Problem Solving</div>
+          <div class="qa-item">
+            <div class="qa-a">Easy problem given to match candidate's DSA comfort level. Identified a frequency-based approach using Python's <code>str.count()</code> method and iterated through the string to find the first character with count 1.
+              <span class="qa-verdict verdict-mid">~ Basic frequency approach; not optimal</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label">Problem Solving</span>
+              <div class="stars"><span class="star-fill">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span></div>
+              <span class="rating-score">1 / 5</span>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="qa-block">
+          <div class="qa-label">Code Implementation</div>
+          <div class="qa-item">
+            <div class="qa-a">Implemented and submitted a working solution using <code>str.count()</code> in a loop. Correctly identified time complexity as O(N²) (since <code>count()</code> is O(N) inside an O(N) loop) and space as O(1) after initial confusion.
+              <span class="qa-verdict verdict-mid">~ Working solution submitted; O(N²) — not optimal</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label">Code Implementation</span>
+              <div class="stars"><span class="star-fill">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span><span class="star-empty">★</span></div>
+              <span class="rating-score">1 / 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="round-remarks" style="border-radius:0 0 10px 10px;margin-top:0;">
+      <strong>Interviewer Remarks:</strong> Candidate is not familiar much with DSA and problem solving and needs to learn medium to advanced level from scratch.
+    </div>
+  </section>
+
+  <!-- 4. SCORES -->
+  <section class="section">
+    <div class="section-label">Section 04</div>
+    <div class="section-title">Scores &amp; Final Status</div>
+
+    <div class="score-box">
+      <div class="score-cell">
+        <div class="score-cell-label">Interviewer Score</div>
+        <div class="score-big" style="color:var(--red);">20<span> / 100</span></div>
+      </div>
+      <div class="score-cell">
+        <div class="score-cell-label">NxtWave Team Score</div>
+        <div class="score-big" style="color:var(--amber);">31<span> / 100</span></div>
+      </div>
+    </div>
+
+    <div class="round-card">
+      <div class="round-body">
+        <div class="qa-block">
+          <div class="qa-label">Remarks</div>
+          <div class="qa-item">
+            <div class="qa-a">Candidate has very limited DSA exposure. Familiar with basic strings and arrays; no real experience with medium or advanced topics. Needs to build problem-solving skills from scratch.</div>
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="qa-label">Audit Note</div>
+          <div class="qa-item">
+            <div class="qa-a">Audit not done — status considered per interviewer remarks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OVERALL COMMENTS & RECOMMENDATION -->
+  <section class="section">
+    <div class="section-label">Section 05</div>
+    <div class="section-title">Overall Comments &amp; Recommendation</div>
+
+    <div class="overall-card">
+      <div class="overall-summary">
+        Abhilash is a confident communicator who is transparent about the boundaries of his knowledge. However, his DSA preparation is at a very early stage — primarily working with strings and arrays using brute-force techniques, recently started with BFS in graphs, and has not practised medium-level patterns such as prefix arrays, XOR tricks, sliding window, or dynamic programming. In both coding questions he was unable to move beyond an initial brute-force idea, and in one problem he did not code anything at all.
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-green">Strengths</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Communication: </span><span class="bullet-text">Clear verbal communication; honest and composed under pressure. Did not guess or bluff.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Two-Pointer: </span><span class="bullet-text">Correctly identified the optimal two-pointer approach for Two Sum — the only rapid-fire question answered well.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Basic Implementation: </span><span class="bullet-text">Understands frequency-map logic and can implement simple string solutions in Python.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-red">Areas for Improvement</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Prefix Arrays: </span><span class="bullet-text">Must move beyond prefix sums to prefix XOR, prefix products, and range-query patterns.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Bit Manipulation: </span><span class="bullet-text">XOR properties (a^a=0, a^0=a) for space-optimised problems not known.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Sliding Window &amp; Two-Pointer: </span><span class="bullet-text">Must practise subarray and substring problem patterns.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Graphs &amp; Complexity: </span><span class="bullet-text">BFS/DFS needs to go beyond surface level. Time &amp; space complexity must be derived independently and consistently.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-blue">Recommendation</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Status: </span><span class="bullet-text">Low Hire — not recommended for hire at this stage. DSA foundation needs significant strengthening.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">8–10 Week Study Plan: </span><span class="bullet-text">Weeks 1–2: arrays and hashing. Weeks 3–4: two-pointer and sliding window. Weeks 5–6: prefix arrays and bit manipulation. Weeks 7–10: recursion, binary search, and introductory graph problems.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Daily Practice: </span><span class="bullet-text">Target 2–3 LeetCode Medium problems daily throughout this period to build speed and pattern recognition.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Re-evaluation: </span><span class="bullet-text">A re-evaluation after this preparation period is advisable. His honest self-awareness is a genuine asset for executing a structured study plan.</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  Report generated by NxtWave Interview Evaluation System &nbsp;·&nbsp; Final Status: Low Hire · February 17, 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Kumar Rai — Interview Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0f1923; --ink-soft:#3d4f5e; --ink-mute:#8a9baa;
+    --bg:#f4f1eb; --bg-card:#faf8f4;
+    --blue-deep:#1a3a52; --blue-mid:#2e6da4; --blue-light:#d6e9f7;
+    --green:#1a5c3a; --green-bg:#e6f4ed;
+    --amber:#7a4f10; --amber-bg:#fef3d8;
+    --red:#8b1c1c; --red-bg:#fde8e8;
+    --accent:#c8873f; --rule:#d8d0c4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.65;}
+
+  .report-header{background:var(--blue-deep);padding:56px 64px 48px;position:relative;overflow:hidden;}
+  .report-header::before{content:'';position:absolute;top:-60px;right:-60px;width:320px;height:320px;border-radius:50%;border:2px solid rgba(255,255,255,0.07);}
+  .report-header::after{content:'';position:absolute;bottom:-80px;left:40px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,0.05);}
+  .header-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  .header-title{font-family:'DM Serif Display',serif;font-size:42px;color:#fff;line-height:1.1;margin-bottom:8px;}
+  .header-sub{color:rgba(255,255,255,0.5);font-size:14px;font-weight:300;letter-spacing:0.04em;}
+
+  .report-body{max-width:860px;margin:0 auto;padding:48px 32px 80px;}
+
+  .section{margin-bottom:48px;animation:fadeUp 0.5s ease both;}
+  .section:nth-child(1){animation-delay:0.05s;}.section:nth-child(2){animation-delay:0.08s;}
+  .section:nth-child(3){animation-delay:0.11s;}.section:nth-child(4){animation-delay:0.14s;}
+  .section:nth-child(5){animation-delay:0.17s;}.section:nth-child(6){animation-delay:0.20s;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  .section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .section-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--blue-deep);margin-bottom:20px;padding-bottom:10px;border-bottom:1.5px solid var(--rule);}
+
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+  .info-cell{background:var(--bg-card);padding:14px 20px;}
+  .info-cell.full{grid-column:1/-1;}
+  .info-key{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:3px;}
+  .info-val{font-size:14px;font-weight:500;color:var(--ink);}
+
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;}
+  .badge-green{background:var(--green-bg);color:var(--green);}
+  .badge-amber{background:var(--amber-bg);color:var(--amber);}
+  .badge-red{background:var(--red-bg);color:var(--red);}
+
+  .journey{display:flex;flex-direction:column;gap:0;}
+  .journey-row{display:grid;grid-template-columns:200px 1fr;gap:0;position:relative;}
+  .journey-row:not(:last-child)::after{content:'';position:absolute;left:193px;top:34px;bottom:-10px;width:1px;background:var(--rule);}
+  .journey-stage{padding:16px 20px 16px 0;display:flex;align-items:flex-start;gap:12px;}
+  .journey-dot{width:12px;height:12px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+  .dot-green{background:var(--green);}.dot-amber{background:#e09a2b;}.dot-red{background:#c0392b;}
+  .journey-stage-name{font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;}
+  .journey-content{padding:12px 0 16px 20px;border-left:1px solid var(--rule);}
+  .journey-result{font-weight:600;font-size:14px;margin-bottom:3px;}
+  .journey-detail{font-size:13px;color:var(--ink-soft);}
+
+  .round-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:16px;}
+  .round-card:last-child{margin-bottom:0;}
+  .round-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--rule);}
+  .round-header-left{display:flex;align-items:center;gap:14px;}
+  .round-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .round-icon-amber{background:var(--amber-bg);}.round-icon-red{background:var(--red-bg);}.round-icon-green{background:var(--green-bg);}
+  .round-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--blue-deep);}
+  .round-meta{font-size:12px;color:var(--ink-mute);margin-top:1px;}
+  .round-body{padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+
+  .qa-block{}
+  .qa-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .qa-item{margin-bottom:14px;}
+  .qa-item:last-child{margin-bottom:0;}
+  .qa-q{font-size:13px;font-weight:600;color:var(--blue-deep);margin-bottom:5px;}
+  .qa-a{font-size:13px;color:var(--ink-soft);line-height:1.7;padding-left:14px;border-left:2px solid var(--rule);}
+  .qa-verdict{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:0.06em;padding:2px 8px;border-radius:4px;}
+  .verdict-good{background:var(--green-bg);color:var(--green);}
+  .verdict-mid{background:var(--amber-bg);color:var(--amber);}
+  .verdict-bad{background:var(--red-bg);color:var(--red);}
+  .divider{height:1px;background:var(--rule);}
+  .round-remarks{padding:16px 24px;background:#f0ede6;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-soft);font-style:italic;}
+  .round-remarks strong{color:var(--ink);font-style:normal;}
+
+  .score-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+  .score-cell{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;padding:18px 22px;text-align:center;}
+  .score-cell-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px;}
+  .score-big{font-family:'DM Serif Display',serif;font-size:36px;line-height:1;}
+  .score-big span{font-size:16px;color:var(--ink-mute);}
+
+  .self-rating-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+  .self-rating-cell{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;}
+  .self-rating-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:4px;}
+  .self-rating-val{font-family:'DM Serif Display',serif;font-size:24px;color:var(--blue-deep);}
+  .self-rating-note{font-size:11px;color:var(--ink-mute);margin-top:2px;font-style:italic;}
+
+  .overall-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;}
+  .overall-summary{padding:24px 28px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-soft);line-height:1.8;}
+  .overall-block{padding:20px 28px;border-bottom:1px solid var(--rule);}
+  .overall-block:last-child{border-bottom:none;}
+  .overall-block-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;}
+  .title-green{color:var(--green);}.title-red{color:var(--red);}.title-blue{color:var(--blue-mid);}.title-amber{color:var(--amber);}
+  .bullet-list{display:flex;flex-direction:column;gap:10px;}
+  .bullet-item{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;}
+  .bullet-dot{width:6px;height:6px;border-radius:50%;margin-top:7px;flex-shrink:0;}
+  .bdot-green{background:var(--green);}.bdot-red{background:var(--red);}
+  .bdot-blue{background:var(--blue-mid);}.bdot-amber{background:#e09a2b;}
+  .bullet-label{font-weight:700;color:var(--ink);}
+  .bullet-text{color:var(--ink-soft);}
+
+  code{font-family:'DM Mono',monospace;font-size:12px;background:#e8e4dc;padding:1px 5px;border-radius:3px;}
+  .report-footer{text-align:center;padding:24px;font-size:11px;color:var(--ink-mute);font-family:'DM Mono',monospace;letter-spacing:0.06em;border-top:1px solid var(--rule);}
+
+  @media(max-width:600px){
+    .report-header{padding:36px 24px 32px;}.header-title{font-size:28px;}
+    .info-grid,.score-box,.self-rating-grid{grid-template-columns:1fr;}
+    .journey-row{grid-template-columns:140px 1fr;}
+    .journey-row:not(:last-child)::after{left:133px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="header-eyebrow">NxtWave Placement Process · Full Journey Report</div>
+  <div class="header-title">Rohit Kumar Rai</div>
+  <div class="header-sub">Candidate Interview Evaluation Report &nbsp;·&nbsp; Full Stack / ML-Integrated Developer Role</div>
+</header>
+
+<main class="report-body">
+
+  <!-- 1. CANDIDATE INFORMATION -->
+  <section class="section">
+    <div class="section-label">Section 01</div>
+    <div class="section-title">Candidate Information</div>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-key">Candidate Name</div>
+        <div class="info-val">Rohit Kumar Rai</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Candidate ID</div>
+        <div class="info-val" style="font-family:'DM Mono',monospace;font-size:12px;">2a6d4754-181a-4ae9-95a6-9d49ee163a0c</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Year of Graduation</div>
+        <div class="info-val">2025 (Fresh Passout)</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-key">Cycle &amp; Offline Assessment</div>
+        <div class="info-val">Cycle 4 &nbsp;·&nbsp; March 15, 2026</div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Projects &amp; Stack</div>
+        <div class="info-val" style="font-weight:400;font-size:13.5px;color:var(--ink-soft);">TrustAI — Fraud Detection System (LightGBM, XGBoost, Random Forest; LIME explainability; IEEE paper published; deployed on Render). Generative AI Chatbot with NLP. Amazon Clone (MERN). Skills: Python, JavaScript, React, Node.js, Express.js, MySQL, SQLite, Scikit-Learn, LightGBM, XGBoost.</div>
+      </div>
+      <div class="info-cell full">
+        <div class="info-key">Final Status</div>
+        <div class="info-val"><span class="badge badge-amber">Completed — Moved to TR-2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SELF RATINGS & PLACEMENT JOURNEY -->
+  <section class="section">
+    <div class="section-label">Section 02</div>
+    <div class="section-title">Placement Journey &amp; Self Ratings</div>
+
+    <div class="self-rating-grid">
+      <div class="self-rating-cell">
+        <div class="self-rating-label">OOP / CS Fundamentals</div>
+        <div class="self-rating-val">7.5 <span style="font-size:14px;color:var(--ink-mute);">/ 10</span></div>
+        <div class="self-rating-note">Self-assessed — core concepts applied in Java + Python</div>
+      </div>
+      <div class="self-rating-cell">
+        <div class="self-rating-label">Frontend (React / JS)</div>
+        <div class="self-rating-val">8 <span style="font-size:14px;color:var(--ink-mute);">/ 10</span></div>
+        <div class="self-rating-note">Self-assessed — comfortable with component architecture</div>
+      </div>
+      <div class="self-rating-cell">
+        <div class="self-rating-label">Data Structures &amp; Algorithms</div>
+        <div class="self-rating-val">8 <span style="font-size:14px;color:var(--ink-mute);">/ 10</span></div>
+        <div class="self-rating-note">Self-assessed — 500–600 problems solved; DP still in progress</div>
+      </div>
+    </div>
+
+    <div class="journey">
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-green"></div>
+          <div class="journey-stage-name">Offline Assessment</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--green);">Cleared — Moved to Interviews</div>
+          <div class="journey-detail">March 15, 2026 · Cycle 4</div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-amber"></div>
+          <div class="journey-stage-name">TR-1</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--amber);">Completed — Moved to TR-2</div>
+          <div class="journey-detail">External panelist · SQL, DSA (longest subarray), React live coding (counter with localStorage). Communication flagged as an area for improvement.</div>
+        </div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-stage">
+          <div class="journey-dot dot-amber"></div>
+          <div class="journey-stage-name">TR-2</div>
+        </div>
+        <div class="journey-content">
+          <div class="journey-result" style="color:var(--amber);">Completed</div>
+          <div class="journey-detail">Interviewer: Mustafi Judah · HTML/CSS, JS, React, REST APIs, live React coding (task manager). Communication and explanation depth flagged again.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TR-1 -->
+  <section class="section">
+    <div class="section-label">Section 03</div>
+    <div class="section-title">Technical Round 1 (TR-1)</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">⚡</div>
+          <div>
+            <div class="round-name">TR-1 — SQL, DSA &amp; React Live Coding</div>
+            <div class="round-meta">External Panelist (anonymous) &nbsp;·&nbsp; Result: Moved to TR-2</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">Moved to TR-2</span>
+      </div>
+      <div class="round-body">
+
+        <!-- Projects -->
+        <div class="qa-block">
+          <div class="qa-label">Project &amp; Background Discussion</div>
+          <div class="qa-item">
+            <div class="qa-q">TrustAI — Fraud Detection System.</div>
+            <div class="qa-a">Well-articulated project summary: described the problem (imbalanced dataset, lack of interpretability in traditional systems), compared five ML models (LightGBM, XGBoost, Random Forest, Logistic Regression, Decision Tree), selected LightGBM for speed and complex data performance, applied SMOTE for class imbalance, and integrated LIME for prediction explainability. Published IEEE research paper. Deployed on Render (currently down due to credit issue). Demonstrated genuine depth of understanding for this project.
+              <span class="qa-verdict verdict-good">✓ Strong project knowledge — methodology, trade-offs, and deployment all explained correctly</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">NLP, Vector databases — explain NLP and how vectors differ from regular text.</div>
+            <div class="qa-a">NLP correctly defined as enabling machines to understand and generate human language using ML, linguistics, and deep learning. Vector databases correctly described as storing high-dimensional vector representations vs structured row/column storage in traditional DBs. Understood approximate similarity search vs exact SQL queries.
+              <span class="qa-verdict verdict-good">✓ Correct — vector vs relational DB differentiated clearly</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">CI/CD pipeline experience.</div>
+            <div class="qa-a">Openly acknowledged limited CI/CD knowledge — learned from online resources. Described using GitHub Actions with CI (automated tests, linting) and CD (deploy to cloud on push/PR). Honest framing — did not overclaim.
+              <span class="qa-verdict verdict-mid">~ Basic awareness from self-study; no deep hands-on CI/CD experience</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Distributed systems / microservices.</div>
+            <div class="qa-a">Conceptually explained distributed systems as multiple services on different machines working together. Used TrustAI as an example — ML model, backend API, and database as separate services. Conceptually correct but no hands-on microservices implementation beyond this conceptual framing.
+              <span class="qa-verdict verdict-mid">~ Conceptual understanding only; no hands-on distributed systems work</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Database -->
+        <div class="qa-block">
+          <div class="qa-label">Database — SQL</div>
+          <div class="qa-item">
+            <div class="qa-q">Primary key vs foreign key.</div>
+            <div class="qa-a">Correctly defined: primary key as unique, non-null identifier per row; foreign key as a field referencing another table's primary key to establish relationships, allowing duplicates and nulls depending on constraints.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Write SQL to find top 5 highest-paid employees from a table with ID, name, salary, department.</div>
+            <div class="qa-a">Wrote <code>SELECT * FROM employee ORDER BY salary DESC LIMIT 5</code>. Initially had a syntax annotation error (minor), corrected it. Correctly explained ORDER BY DESC for sorting and LIMIT 5 for top results.
+              <span class="qa-verdict verdict-good">✓ Correct query with accurate explanation</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">What is a database index and what effect does adding an index have on write queries?</div>
+            <div class="qa-a">Correctly explained that an index improves read/retrieval speed by allowing the database to find rows without full table scans — like a book index. However, could not answer the effect on write queries (indexes slow down INSERT/UPDATE/DELETE because the index must be maintained on each write operation).
+              <span class="qa-verdict verdict-mid">~ Index purpose correct; write performance tradeoff not known</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- DSA -->
+        <div class="qa-block">
+          <div class="qa-label">DSA — Longest Subarray with Sum K</div>
+          <div class="qa-item">
+            <div class="qa-q">Given an array and k, find the length of the longest subarray whose sum equals k.</div>
+            <div class="qa-a">Implemented a brute-force O(n²) two-loop solution — outer loop iterates starting indices, inner loop accumulates sum. Solution worked correctly. When asked if it could be done in a single loop, recognised hashmap could help and said "currently I have no idea" on the implementation. Did not know the prefix sum + hashmap O(n) approach.
+              <span class="qa-verdict verdict-mid">~ O(n²) brute force correct; O(n) prefix sum + hashmap not known</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- React Counter -->
+        <div class="qa-block">
+          <div class="qa-label">React Live Coding — Counter with localStorage Persistence</div>
+          <div class="qa-item">
+            <div class="qa-q">Build a counter with increment, decrement, and reset buttons. Count must not go below zero. State must persist on page reload (localStorage).</div>
+            <div class="qa-a">Built a working React counter component. Correctly implemented: increment, decrement with zero floor (no negative values), and reset. Used <code>useState</code> for state and two <code>useEffect</code> hooks — one to load from <code>localStorage.getItem</code> on mount, one to save to <code>localStorage.setItem</code> on every count change. Successfully demonstrated persistence on reload. When asked to explain, described each hook's purpose clearly.
+              <span class="qa-verdict verdict-good">✓ Fully working implementation — state, zero-floor guard, and localStorage persistence all correct</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">What different types of browser storage are available?</div>
+            <div class="qa-a">Correctly listed: localStorage (persistent), sessionStorage (session-scoped), cookies (small data, sent with requests), and IndexedDB (structured client-side DB).
+              <span class="qa-verdict verdict-good">✓ Correct — all major types named</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Why is Virtual DOM faster than regular DOM? What is pagination and how do you make a responsive web page?</div>
+            <div class="qa-a">Virtual DOM: correctly explained that only changed nodes are updated and reconciled with the real DOM, avoiding full re-renders. Pagination: correctly described as splitting large datasets into pages for performance. Responsive design: listed media queries, viewport meta tag, flexbox, and percentage units. However, incorrectly stated flexbox is two-dimensional (it is one-dimensional; CSS Grid is two-dimensional).
+              <span class="qa-verdict verdict-mid">~ Virtual DOM, pagination, and responsiveness conceptually correct; flexbox dimensions incorrect</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="round-remarks">
+        <strong>Interviewer Feedback:</strong> "Overall it is good — just work a bit on your communication and work a lot on data structures and algorithms." Moved to TR-2.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TR-2 -->
+  <section class="section">
+    <div class="section-label">Section 04</div>
+    <div class="section-title">Technical Round 2 (TR-2)</div>
+
+    <div class="round-card">
+      <div class="round-header">
+        <div class="round-header-left">
+          <div class="round-icon round-icon-amber">⚡</div>
+          <div>
+            <div class="round-name">TR-2 — Frontend Concepts &amp; React Live Coding</div>
+            <div class="round-meta">Interviewer: Mustafi Judah (Python, FastAPI, Django — 5 years industry) &nbsp;·&nbsp; Result: Completed</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">Completed</span>
+      </div>
+      <div class="round-body">
+
+        <!-- HTML/CSS/DOM -->
+        <div class="qa-block">
+          <div class="qa-label">HTML &amp; CSS</div>
+          <div class="qa-item">
+            <div class="qa-q">What is the DOM structure of HTML?</div>
+            <div class="qa-a">Initially hesitated — did not immediately recall (asked for the interviewer to repeat). After prompting, correctly described DOM as Document Object Model, a tree structure where each HTML element is a node. Identified the document as the root of the DOM.
+              <span class="qa-verdict verdict-mid">~ Correct after prompting; slow recall under pressure</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>.</div>
+            <div class="qa-a">Correctly explained: div is a block-level container that takes full width and starts on a new line, used for layout and structuring large sections; span is an inline element that takes only the required width, used to style small parts of text.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How do you redirect from an HTML page using links? How do you make a responsive web page?</div>
+            <div class="qa-a">Anchor element with <code>href</code> and <code>target</code> attribute explained correctly. Responsiveness: described Bootstrap grid (col-12, col-md-4), media queries, flexbox, CSS Grid, viewport units, and percentage values. When asked how these actually cause responsiveness, demonstrated with Bootstrap column classes and explained the 12-column grid system adapting to device sizes. Technically correct but explanation was verbose.
+              <span class="qa-verdict verdict-good">✓ Technically correct; explanation detail required probing</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Assessment review — HTML/CSS Bootstrap layout.</div>
+            <div class="qa-a">Walked through using container, navbar, anchor tags, sections with flexbox. Explained using Bootstrap's responsive classes for layout. Could not explain beyond Bootstrap grid when asked what specifically makes the layout responsive.
+              <span class="qa-verdict verdict-mid">~ Bootstrap usage correct; deeper CSS mechanics not elaborated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- JavaScript -->
+        <div class="qa-block">
+          <div class="qa-label">JavaScript</div>
+          <div class="qa-item">
+            <div class="qa-q">Call by value vs call by reference in JavaScript.</div>
+            <div class="qa-a">After initial hesitation and asking for clarification, correctly explained: call by value — changing the variable inside a function does not affect the original (primitives); call by reference — passes memory address, changes inside function affect the original (objects, arrays). Correctly identified that call by reference changes the original value. However, explanation was circuitous, requiring significant interviewer prompting.
+              <span class="qa-verdict verdict-mid">~ Conceptually correct after prompting; explanation was slow and indirect</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">What is shallow copy?</div>
+            <div class="qa-a">Correctly explained: shallow copy creates a new object/array but copies only top-level values; nested objects still share the same memory reference as the original.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">What are pure functions?</div>
+            <div class="qa-a">Acknowledged limited knowledge but guessed correctly: "always returns the same output for the same input." Did not expand on the second property (no side effects).
+              <span class="qa-verdict verdict-mid">~ Partial — deterministic output mentioned; no side effects not stated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- React -->
+        <div class="qa-block">
+          <div class="qa-label">React</div>
+          <div class="qa-item">
+            <div class="qa-q">What is React? State and hooks?</div>
+            <div class="qa-a">Correctly identified React as a JavaScript library for building single-page applications with reusable components, using Virtual DOM for efficient rendering. Made by Meta (Facebook). State and hooks: described useState for holding values that change over time; useEffect for side effects. Explanation of hooks was incomplete — drifted to class component <code>this.state</code> syntax before recovering.
+              <span class="qa-verdict verdict-mid">~ Core React and useState/useEffect correct; explanation became confused mid-answer</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How does React maintain efficiency?</div>
+            <div class="qa-a">Correctly described the Virtual DOM diffing and reconciliation process — creates a virtual copy, diffs it against the real DOM on state change, and only updates changed parts. Consistent with TR-1 answer.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- REST APIs -->
+        <div class="qa-block">
+          <div class="qa-label">REST APIs</div>
+          <div class="qa-item">
+            <div class="qa-q">What are REST API endpoints? When do you use POST vs PUT?</div>
+            <div class="qa-a">Correctly described endpoints as specific URLs where a client communicates with a server to access/manipulate resources. POST for creating a new resource (e.g., adding a new user). PUT for updating an existing resource. Concise and correct.
+              <span class="qa-verdict verdict-good">✓ Correct</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- React Live Coding -->
+        <div class="qa-block">
+          <div class="qa-label">React Live Coding — Task Manager (Add &amp; Mark Complete)</div>
+          <div class="qa-item">
+            <div class="qa-q">Build a React component: add tasks, mark them complete (strikethrough), and delete tasks.</div>
+            <div class="qa-a">Spent time on implementation. Ran into multiple errors — import error (incorrect React import syntax initially), unclosed JSX tags, styling issues (added unnecessary styles despite being told they were not required). Add functionality was eventually working. Mark complete / strikethrough was partially coded using a <code>toggleComplete</code> function with task ID but was not working correctly by end of time. Delete was not completed. Session ran over time.
+              <span class="qa-verdict verdict-bad">✗ Add partially working; mark complete not functioning; delete not built; multiple syntax errors throughout</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="round-remarks">
+        <strong>Interviewer Feedback:</strong> "Improve your explanation skills — that is required. If nobody's able to understand your thought process, that's a gap you've created. You might implement everything end to end but if nobody understands, it doesn't work. Practice more, learn more about the front end part." Health issues were noted as a contributing factor to communication difficulty.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OVERALL COMMENTS & RECOMMENDATION -->
+  <section class="section">
+    <div class="section-label">Section 05</div>
+    <div class="section-title">Overall Comments &amp; Recommendation</div>
+
+    <div class="overall-card">
+      <div class="overall-summary">
+        Rohit is a technically ambitious candidate with a genuinely impressive ML project background — published IEEE paper, five-model comparison, LIME explainability, and SMOTE implementation in TrustAI all demonstrate research-level depth. His conceptual knowledge of React, Virtual DOM, SQL, REST APIs, and browser storage is largely correct. However, two consistent failure modes appeared across both rounds: communication clarity (answers are verbose, circuitous, and require repeated prompting to arrive at the correct answer) and live coding precision (React implementation has syntax errors, missing features, and no completion under time pressure). Self-rated 8/10 in both frontend and DSA, but demonstrated performance is closer to 5–6/10 in implementation and 4/10 in DSA depth (O(n) prefix sum unknown, monotonic stack unknown).
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-green">Strengths</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">ML / AI Project Depth: </span><span class="bullet-text">TrustAI is a genuine standout — IEEE publication, multi-model comparison, SMOTE, LIME explainability, and Flask deployment. Demonstrates research thinking beyond typical final-year projects.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">SQL Fundamentals: </span><span class="bullet-text">Primary/foreign keys, ORDER BY, LIMIT — all correct. Basic relational DB knowledge solid.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">React Counter (TR-1): </span><span class="bullet-text">Successfully built the counter with zero-floor guard, localStorage persistence using useEffect, and demonstrated live reload — the strongest coding moment across both rounds.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Conceptual Knowledge: </span><span class="bullet-text">Virtual DOM, reconciliation, call by value/reference, shallow copy, browser storage types, REST methods, div vs span, DOM structure — all broadly correct when given time to articulate.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-green"></div>
+            <div><span class="bullet-label">Honesty About Gaps: </span><span class="bullet-text">Did not bluff on CI/CD depth, distributed systems, or DSA optimisations — acknowledged limits clearly in TR-1.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-red">Areas for Improvement</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">Communication &amp; Explanation: </span><span class="bullet-text">Both interviewers independently flagged this. Answers are circular, over-padded, and require multiple follow-ups. This is the single highest-priority improvement area.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">React Live Coding: </span><span class="bullet-text">Task manager (TR-2) had persistent syntax errors (import, unclosed JSX), unnecessary styling, and incomplete features. Needs significant timed practice building CRUD components from scratch.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">DSA — Optimisations: </span><span class="bullet-text">Knows brute-force approaches but cannot optimise. O(n) prefix sum + hashmap (longest subarray) not known. Monotonic stack patterns not known. Self-rating of 8/10 is significantly above demonstrated performance.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">JavaScript Depth: </span><span class="bullet-text">Pure functions only partially explained (missing "no side effects"). Arrow functions, closures, hoisting not assessed — likely weak based on pattern across other areas.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">CSS Fundamentals: </span><span class="bullet-text">Flexbox incorrectly stated as two-dimensional. Media queries and grid mentioned but not explained mechanically. Needs to understand how CSS rules physically cause responsiveness, not just name the tools.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-red"></div>
+            <div><span class="bullet-label">DB Index Write Impact: </span><span class="bullet-text">Correctly explained read benefits of indexes but unaware they slow down write operations. A common interview topic — needs coverage.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-amber">Communication — Specific Action Plan</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Answer Structure: </span><span class="bullet-text">Use "Definition → Example → Tradeoff" for every technical question. Practice answering in under 45 seconds first, then expand only if asked. Do not repeat context the interviewer already knows.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Filler Reduction: </span><span class="bullet-text">"Basically" appears excessively throughout. Replace with a pause. Record yourself answering 5 questions daily and replay — count filler words and reduce by 50% each week.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Project Pitch: </span><span class="bullet-text">Prepare a tight 90-second pitch for TrustAI: problem → data challenge (imbalance) → solution (SMOTE + LightGBM) → explainability (LIME) → result (accuracy + IEEE paper). Practice until it takes exactly 90 seconds, no filler.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-amber"></div>
+            <div><span class="bullet-label">Uncertainty Handling: </span><span class="bullet-text">When unsure, say: "I'm not fully certain but my best understanding is X — is that correct?" This is better than circular answers that reveal uncertainty anyway.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-block">
+        <div class="overall-block-title title-blue">Recommendation &amp; Next Steps</div>
+        <div class="bullet-list">
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">DSA — Priority 1: </span><span class="bullet-text">Learn and practice: prefix sum + hashmap patterns (subarray sum problems), monotonic stack (next greater element, daily temperatures), sliding window. Target 2–3 LeetCode Medium problems daily. Current O(n²) approach is insufficient for SDE-level roles.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">React Coding — Priority 2: </span><span class="bullet-text">Build 5 CRUD React components under 30-minute timers each week. Focus: no syntax errors, functional completeness, clean state management. Task manager, todo list, search-filter, form with validation, API-connected component.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">JS/CSS Concepts — Priority 3: </span><span class="bullet-text">Study: pure/impure functions, closures, hoisting, event loop, flexbox (1D) vs CSS Grid (2D), database index write tradeoffs, HTTP status codes 201/204/400/401/403.</span></div>
+          </div>
+          <div class="bullet-item">
+            <div class="bullet-dot bdot-blue"></div>
+            <div><span class="bullet-label">Leverage Strengths: </span><span class="bullet-text">TrustAI and IEEE paper are strong differentiators. Fix the Render deployment, prepare a crisp demo, and lead with it in interviews. The ML depth is genuinely rare at this stage.</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  Report generated by NxtWave Interview Evaluation System &nbsp;·&nbsp; Cycle 4 &nbsp;·&nbsp; Status: Completed — TR-1 &amp; TR-2
+</footer>
+
+</body>
+</html>
